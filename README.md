@@ -1,11 +1,7 @@
-# 💫 About Me:
-
-Hi! I'm Seanix, a 2nd-year Computer Engineering student.
+Hi! I'm Seanix, a 3rd-year Computer Engineering student.
 
 Outside of coding I play chess, run, and play video games. I'm friendly, curious, and always up for collabs, internships, or mentorship.
 Feel free to connect!
-
-# 💻 Tech Stack:
 
 ![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white)
 ![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white)
@@ -13,8 +9,6 @@ Feel free to connect!
 ![CSS](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
 ![SQL](https://img.shields.io/badge/sql-%230074D9.svg?style=for-the-badge&logo=mysql&logoColor=white)
 ![Python](https://img.shields.io/badge/python-%233776AB.svg?style=for-the-badge&logo=python&logoColor=white)
-
-# 📊 GitHub Stats:
 
 ![](https://nirzak-streak-stats.vercel.app/?user=seanixreal&theme=dark&hide_border=false)<br/>
 

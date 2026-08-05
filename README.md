@@ -9,9 +9,7 @@ Feel free to connect!
 ![CSS](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
 ![SQL](https://img.shields.io/badge/sql-%230074D9.svg?style=for-the-badge&logo=mysql&logoColor=white)
 ![Python](https://img.shields.io/badge/python-%233776AB.svg?style=for-the-badge&logo=python&logoColor=white)
-
 ![](https://nirzak-streak-stats.vercel.app/?user=seanixreal&theme=dark&hide_border=false)<br/>
-
 ![Visitors](https://komarev.com/ghpvc/?username=seanixreal&color=orange&style=for-the-badge)
 ---
 <!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->

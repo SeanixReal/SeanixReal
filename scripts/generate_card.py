@@ -3,9 +3,10 @@
 Generates Seanix's single seamless light pink & blue Aurora Frost Glass profile SVG
 (zero slice seams forever!) with:
 - Exact interlocking hexagonal SX brand logo
+- Live GitHub contribution boxes heatmap (last 34 weeks, pink -> lavender -> sky blue)
 - Live GitHub contribution count, public owned repo count, and 12-month sparkline
 - Flowing CSS-animated snowflakes (auto-enabled in Dec & Jan)
-- Matching frosted pill SVG buttons (Portfolio, LinkedIn, Email) placed cleanly below
+- Matching frosted pill SVG buttons (Portfolio with web globe icon, LinkedIn, Email)
 
 Zero third-party dependencies (pure Python 3 stdlib).
 """
@@ -21,7 +22,8 @@ from pathlib import Path
 
 USERNAME = os.getenv("GITHUB_USERNAME", "SeanixReal")
 OUT_DIR = Path(os.getenv("OUTPUT_DIR", "assets"))
-CARD_FILENAME = "aurora-frost-v3.svg"
+CARD_FILENAME = "aurora-frost-v4.svg"
+PORTFOLIO_BTN_FILENAME = "btn-portfolio-v2.svg"
 
 # "auto" = snows in December & January | "on" = always | "off" = never
 SNOW_MODE = os.getenv("SNOW_MODE", "auto").strip().lower()
@@ -37,6 +39,15 @@ TECH_STACK = [
     ("C", "#64748b"),
     ("Python", "#2563eb"),
     ("SQL", "#f59e0b"),
+]
+
+# Frosted pastel pink -> lavender -> sky-blue contribution box palette
+HEATMAP_COLORS = [
+    "rgba(255,255,255,0.62)",  # level 0 (empty)
+    "#fbd5e8",                 # level 1 (soft blush pink)
+    "#f5a8d4",                 # level 2 (cotton candy pink)
+    "#b7a4f7",                 # level 3 (pastel lavender)
+    "#5ec2ff",                 # level 4 (sky cyan blue)
 ]
 
 
@@ -90,7 +101,8 @@ def fetch_github_stats(username: str, token: str):
     cal = user["contributionsCollection"]["contributionCalendar"]
     total_contribs = cal["totalContributions"]
 
-    weekly = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]]
+    weeks_days = [[d["contributionCount"] for d in w["contributionDays"]] for w in cal["weeks"]]
+    weekly = [sum(days) for days in weeks_days]
     buckets = 12
     points = []
     if len(weekly) >= buckets:
@@ -101,7 +113,79 @@ def fetch_github_stats(username: str, token: str):
     else:
         points = weekly or [1, 2, 1, 3, 2, 4]
 
-    return total_contribs, total_repos, points
+    return total_contribs, total_repos, points, weeks_days
+
+
+def make_demo_weeks():
+    rng = random.Random(2026)
+    weeks = []
+    for wi in range(34):
+        days = []
+        for di in range(7):
+            # Realistic student/builder pattern with active streaks
+            wave = math.sin(wi * 0.45) * 0.35 + 0.55
+            roll = rng.random()
+            if roll < 0.16:
+                days.append(0)
+            elif roll < 0.42:
+                days.append(rng.randint(1, 3))
+            elif roll < 0.72:
+                days.append(rng.randint(4, 8))
+            elif roll < 0.90:
+                days.append(rng.randint(9, 15 if wave > 0.5 else 11))
+            else:
+                days.append(rng.randint(16, 28))
+        weeks.append(days)
+    return weeks
+
+
+def build_contrib_boxes(weeks_days) -> str:
+    """Render last 34 weeks x 7 days as crisp GitHub-style pastel heatmap boxes."""
+    num_weeks = 34
+    recent = weeks_days[-num_weeks:] if len(weeks_days) >= num_weeks else weeks_days
+    all_counts = [c for w in recent for c in w if c > 0]
+    if all_counts:
+        sorted_c = sorted(all_counts)
+        q1 = sorted_c[int(len(sorted_c) * 0.25)]
+        q2 = sorted_c[int(len(sorted_c) * 0.55)]
+        q3 = sorted_c[int(len(sorted_c) * 0.82)]
+    else:
+        q1, q2, q3 = 1, 3, 7
+
+    def level(c: int) -> int:
+        if c <= 0:
+            return 0
+        if c <= q1:
+            return 1
+        if c <= q2:
+            return 2
+        if c <= q3:
+            return 3
+        return 4
+
+    cell = 7.4
+    gap = 2.6
+    step = cell + gap
+    grid_w = len(recent) * step - gap
+    grid_h = 7 * step - gap
+
+    # Centered inside frosted mini-panel x:506..876 (w=370), y:62..140 (h=78)
+    start_x = 506 + (370 - grid_w) / 2.0
+    start_y = 62 + (78 - grid_h) / 2.0
+
+    rects = []
+    for wi, days in enumerate(recent):
+        x = start_x + wi * step
+        for di, count in enumerate(days[:7]):
+            y = start_y + di * step
+            lvl = level(count)
+            fill = HEATMAP_COLORS[lvl]
+            stroke = "rgba(218,226,238,0.68)" if lvl == 0 else "rgba(255,255,255,0.45)"
+            rects.append(
+                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2.1" fill="{fill}" stroke="{stroke}" stroke-width="0.5"/>'
+            )
+
+    return "\n      ".join(rects)
 
 
 def smooth_sparkline_paths(values, x0, y0, width, height):
@@ -173,14 +257,13 @@ def build_snowflakes_svg(enabled: bool):
     """
 
     elems = []
-    # Delicate 6-point crystalline flakes (biased toward pink/blue aurora margins)
     for i in range(18):
         if i < 12:
             x = rng.choice([rng.uniform(14, 145), rng.uniform(825, 956)])
             alpha = round(rng.uniform(0.60, 0.92), 2)
         else:
             x = rng.uniform(180, 790)
-            alpha = round(rng.uniform(0.30, 0.50), 2)
+            alpha = round(rng.uniform(0.28, 0.46), 2)
 
         r = round(rng.uniform(4.4, 8.2), 1)
         dur = round(rng.uniform(6.2, 9.6), 2)
@@ -195,11 +278,10 @@ def build_snowflakes_svg(enabled: bool):
             f'</g></g></g>'
         )
 
-    # Soft airy snow dots
     for _ in range(42):
         x = rng.uniform(10, W - 10)
         r = round(rng.uniform(1.4, 3.6), 1)
-        alpha = round(rng.uniform(0.45, 0.88) if (x < 160 or x > 810) else rng.uniform(0.28, 0.50), 2)
+        alpha = round(rng.uniform(0.45, 0.88) if (x < 160 or x > 810) else rng.uniform(0.26, 0.48), 2)
         dur = round(rng.uniform(4.6, 9.0), 2)
         delay = round(-rng.uniform(0.0, dur), 2)
         sway_dur = round(dur * 0.65, 2)
@@ -238,8 +320,9 @@ def build_tech_chips():
     return "\n    ".join(chips)
 
 
-def render_card_svg(contribs: int, repos: int, spark_points, snow_enabled: bool) -> str:
+def render_card_svg(contribs: int, repos: int, spark_points, weeks_days, snow_enabled: bool) -> str:
     line_path, area_path = smooth_sparkline_paths(spark_points, 718, 192, 126, 40)
+    contrib_boxes = build_contrib_boxes(weeks_days)
     snow_css, snow_elems = build_snowflakes_svg(snow_enabled)
     tech_chips = build_tech_chips()
     contribs_str = f"{contribs:,}"
@@ -358,11 +441,8 @@ def render_card_svg(contribs: int, repos: int, spark_points, snow_enabled: bool)
     </g>
     <ellipse cx="156" cy="79" rx="6" ry="4" fill="#ffffff" opacity="0.88"/>
     <g transform="translate(88.5, 53.5) scale(1.36)" fill="none" stroke="url(#sxGrad)" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6">
-      <!-- Left hexagonal S ribbon -->
       <path d="M35.2 29.0 L35.2 23.8 L26.2 18.2 L17.2 23.8 L17.2 30.2 L35.5 41.2 L35.5 46.2 L26.2 51.8 L17.2 46.2 L17.2 39.2"/>
-      <!-- Right interlocking X diagonal & lower wing -->
       <path d="M35.2 29.0 L51.8 39.2 L51.8 50.8 L42.2 45.0"/>
-      <!-- Right upper X chevron arm -->
       <path d="M42.6 25.0 L51.8 19.2 L51.8 30.2 L41.2 36.8"/>
     </g>
 
@@ -370,6 +450,14 @@ def render_card_svg(contribs: int, repos: int, spark_points, snow_enabled: bool)
     <text x="192" y="99" font-size="34" font-weight="800" fill="#0f172a" letter-spacing="-0.8">Seanix</text>
     <text x="304" y="98" font-size="18.5" font-weight="500" fill="#64748b">@SeanixReal</text>
     <text x="192" y="125" font-size="14.5" font-weight="500" fill="#475569">Computer Engineering</text>
+
+    <!-- Top-Right: Live Pastel GitHub Contribution Boxes (last 34 weeks) -->
+    <g filter="url(#softShadow)">
+      <rect x="506" y="62" width="370" height="78" rx="14" fill="url(#subGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.2"/>
+    </g>
+    <g>
+      {contrib_boxes}
+    </g>
 
     <!-- Left Inner Panel: TECH STACK -->
     <g filter="url(#softShadow)">
@@ -407,40 +495,46 @@ def render_card_svg(contribs: int, repos: int, spark_points, snow_enabled: bool)
 
 def render_pill_svg(label: str, kind: str) -> str:
     if kind == "portfolio":
-        w = 104
-        c1, c2 = "#fff1f7", "#e8f3ff"
+        w = 96
+        c1, c2 = "#f5ebff", "#e0f2fe"
+        border = "#d4d8f7"
         icon = (
-            '<rect x="14" y="12.2" width="13" height="10" rx="2.2" fill="none" stroke="#8b5cf6" stroke-width="1.5"/>'
-            '<path d="M17.5 12.2 V10.6 C17.5 9.6 18.5 8.9 20.5 8.9 C22.5 8.9 23.5 9.6 23.5 10.6 V12.2" fill="none" stroke="#8b5cf6" stroke-width="1.4"/>'
+            '<g fill="none" stroke="#7c3aed" stroke-width="1.45" stroke-linecap="round">'
+            '<circle cx="17.5" cy="14" r="6.2"/>'
+            '<ellipse cx="17.5" cy="14" rx="2.8" ry="6.2"/>'
+            '<line x1="11.3" y1="14" x2="23.7" y2="14"/>'
+            '</g>'
         )
-        tx = 34
+        tx = 29.5
     elif kind == "linkedin":
-        w = 102
-        c1, c2 = "#eef7ff", "#f6faff"
+        w = 92
+        c1, c2 = "#e6f4ff", "#eef4ff"
+        border = "#cce3f8"
         icon = (
-            '<rect x="14" y="10.5" width="13.5" height="13.5" rx="2.8" fill="#0284c7"/>'
-            '<text x="16.5" y="20.8" font-size="9.5" font-weight="800" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif">in</text>'
+            '<rect x="11.5" y="7.8" width="12.5" height="12.5" rx="2.6" fill="#0284c7"/>'
+            '<text x="13.8" y="17.4" font-size="9" font-weight="800" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif">in</text>'
         )
-        tx = 34.5
+        tx = 29.5
     else:
-        w = 84
-        c1, c2 = "#fdf2f8", "#f7f3ff"
+        w = 74
+        c1, c2 = "#fce7f3", "#f3e8ff"
+        border = "#f3d1e4"
         icon = (
-            '<rect x="14" y="12" width="13.5" height="10" rx="2" fill="none" stroke="#db2777" stroke-width="1.5"/>'
-            '<path d="M14.8 13 L20.75 17.6 L26.7 13" fill="none" stroke="#db2777" stroke-width="1.4" stroke-linejoin="round"/>'
+            '<rect x="11.5" y="9.2" width="12.5" height="9.4" rx="1.9" fill="none" stroke="#db2777" stroke-width="1.4"/>'
+            '<path d="M12.2 10 L17.75 14.3 L23.3 10" fill="none" stroke="#db2777" stroke-width="1.35" stroke-linejoin="round"/>'
         )
-        tx = 34
+        tx = 29.5
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 34" width="{w}" height="34" role="img" aria-label="{label}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 28" width="{w}" height="28" role="img" aria-label="{label}">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{c1}"/>
       <stop offset="100%" stop-color="{c2}"/>
     </linearGradient>
   </defs>
-  <rect x="0.8" y="0.8" width="{w - 1.6:.1f}" height="32.4" rx="16.2" fill="url(#bg)" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="0.8" y="0.8" width="{w - 1.6:.1f}" height="26.4" rx="13.2" fill="url(#bg)" stroke="{border}" stroke-width="1"/>
   {icon}
-  <text x="{tx}" y="21.5" font-size="12.8" font-weight="600" fill="#1e293b" font-family="Inter, Segoe UI, -apple-system, Helvetica, Arial, sans-serif">{label}</text>
+  <text x="{tx}" y="18.2" font-size="12" font-weight="600" fill="#1e293b" font-family="Inter, Segoe UI, -apple-system, Helvetica, Arial, sans-serif">{label}</text>
 </svg>
 '''
 
@@ -457,21 +551,22 @@ def main():
         contribs = 2024
         repos = 34
         spark = [26, 38, 30, 28, 35, 52, 46, 38, 44, 58, 49, 64]
+        weeks_days = make_demo_weeks()
     else:
-        contribs, repos, spark = fetch_github_stats(USERNAME, token)
+        contribs, repos, spark, weeks_days = fetch_github_stats(USERNAME, token)
         print(f"Fetched live stats for {USERNAME}: {contribs:,} contributions, {repos} public repos")
 
     snow_on = should_snow()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     card_path = OUT_DIR / CARD_FILENAME
-    card_path.write_text(render_card_svg(contribs, repos, spark, snow_on), encoding="utf-8")
+    card_path.write_text(render_card_svg(contribs, repos, spark, weeks_days, snow_on), encoding="utf-8")
     print(f"Wrote {card_path} ({card_path.stat().st_size // 1024} KB, snow={'ON' if snow_on else 'OFF'})")
 
     for fname, label, kind in [
-        ("btn-portfolio.svg", "Portfolio", "portfolio"),
-        ("btn-linkedin.svg", "LinkedIn", "linkedin"),
-        ("btn-email.svg", "Email", "email"),
+        (PORTFOLIO_BTN_FILENAME, "Portfolio", "portfolio"),
+        ("btn-linkedin-v2.svg", "LinkedIn", "linkedin"),
+        ("btn-email-v2.svg", "Email", "email"),
     ]:
         p = OUT_DIR / fname
         p.write_text(render_pill_svg(label, kind), encoding="utf-8")

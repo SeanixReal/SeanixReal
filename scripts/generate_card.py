@@ -66,7 +66,7 @@ def fetch_github_stats(username: str, token: str):
     query = """
     query($login: String!) {
       user(login: $login) {
-        repositories(privacy: PUBLIC) {
+        repositories(privacy: PUBLIC, ownerAffiliations: OWNER) {
           totalCount
         }
         contributionsCollection {
@@ -325,9 +325,9 @@ def render_slice_svg(contribs: int, repos: int, spark_points, vx, vy, vw, vh, sn
 
     <!-- Personal brand pink -> violet -> sky-blue gradients -->
     <linearGradient id="sxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f472b6"/>
-      <stop offset="50%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
+      <stop offset="0%" stop-color="#f58ac6"/>
+      <stop offset="50%" stop-color="#b29ef5"/>
+      <stop offset="100%" stop-color="#70c8fa"/>
     </linearGradient>
     <linearGradient id="statGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#f472b6"/>
@@ -383,13 +383,17 @@ def render_slice_svg(contribs: int, repos: int, spark_points, vx, vy, vw, vh, sn
     </g>
     <rect x="71.5" y="39.5" width="827" height="257" rx="20.5" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9"/>
 
-    <!-- SX Brand Monogram Squircle -->
+    <!-- SX Brand Monogram Squircle (user's hexagonal interlocking SX logo) -->
     <g filter="url(#softShadow)">
-      <rect x="100" y="68" width="70" height="70" rx="18" fill="rgba(255,255,255,0.90)" stroke="rgba(255,255,255,1)" stroke-width="1.5"/>
+      <rect x="100" y="68" width="70" height="70" rx="18" fill="rgba(255,255,255,0.92)" stroke="rgba(255,255,255,1)" stroke-width="1.5"/>
     </g>
-    <g fill="none" stroke="url(#sxGrad)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M131 86 H118 C113.5 86 111 89 111 93.2 C111 97.4 113.5 100.2 118 101.6 L127 104.4 C131.5 105.8 134 108.6 134 112.8 C134 117 131 120 126.5 120 H112"/>
-      <path d="M141 88 L160 118 M160 88 L141 118"/>
+    <g transform="translate(88, 60) scale(0.94)" fill="none" stroke="url(#sxGrad)" stroke-width="5.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6">
+      <!-- Left hexagonal S ribbon -->
+      <path d="M48.5 28 L38.5 21.5 L25.5 29.5 L25.5 39.5 L52.5 55.5 L52.5 62.5 L38.5 70.5 L25.5 62.5 L25.5 52.5"/>
+      <!-- Right interlocking X diagonal & lower wing -->
+      <path d="M50.5 31.5 L50.5 39.5 L74.5 54 L74.5 69 L60.5 60.5"/>
+      <!-- Right upper X chevron arm -->
+      <path d="M60.5 32 L74.5 23 L74.5 39 L61.5 46.5"/>
     </g>
 
     <!-- Name, Handle & Subtitle -->
@@ -458,8 +462,8 @@ def main():
     if args.demo or not token:
         if not args.demo and not token:
             print("No GITHUB_TOKEN found; falling back to demo stats.")
-        contribs = 2020
-        repos = 37
+        contribs = 2022
+        repos = 34
         spark = [26, 38, 30, 28, 35, 52, 46, 38, 44, 58, 49, 64]
     else:
         contribs, repos, spark = fetch_github_stats(USERNAME, token)

@@ -47,9 +47,9 @@
 
     <!-- Personal brand pink -> violet -> sky-blue gradients -->
     <linearGradient id="sxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f472b6"/>
-      <stop offset="50%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
+      <stop offset="0%" stop-color="#f58ac6"/>
+      <stop offset="50%" stop-color="#b29ef5"/>
+      <stop offset="100%" stop-color="#70c8fa"/>
     </linearGradient>
     <linearGradient id="statGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#f472b6"/>
@@ -128,13 +128,17 @@
     </g>
     <rect x="71.5" y="39.5" width="827" height="257" rx="20.5" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9"/>
 
-    <!-- SX Brand Monogram Squircle -->
+    <!-- SX Brand Monogram Squircle (user's hexagonal interlocking SX logo) -->
     <g filter="url(#softShadow)">
-      <rect x="100" y="68" width="70" height="70" rx="18" fill="rgba(255,255,255,0.90)" stroke="rgba(255,255,255,1)" stroke-width="1.5"/>
+      <rect x="100" y="68" width="70" height="70" rx="18" fill="rgba(255,255,255,0.92)" stroke="rgba(255,255,255,1)" stroke-width="1.5"/>
     </g>
-    <g fill="none" stroke="url(#sxGrad)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M131 86 H118 C113.5 86 111 89 111 93.2 C111 97.4 113.5 100.2 118 101.6 L127 104.4 C131.5 105.8 134 108.6 134 112.8 C134 117 131 120 126.5 120 H112"/>
-      <path d="M141 88 L160 118 M160 88 L141 118"/>
+    <g transform="translate(88, 60) scale(0.94)" fill="none" stroke="url(#sxGrad)" stroke-width="5.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6">
+      <!-- Left hexagonal S ribbon -->
+      <path d="M48.5 28 L38.5 21.5 L25.5 29.5 L25.5 39.5 L52.5 55.5 L52.5 62.5 L38.5 70.5 L25.5 62.5 L25.5 52.5"/>
+      <!-- Right interlocking X diagonal & lower wing -->
+      <path d="M50.5 31.5 L50.5 39.5 L74.5 54 L74.5 69 L60.5 60.5"/>
+      <!-- Right upper X chevron arm -->
+      <path d="M60.5 32 L74.5 23 L74.5 39 L61.5 46.5"/>
     </g>
 
     <!-- Name, Handle & Subtitle -->
@@ -183,9 +187,9 @@
     </g>
     <text x="524" y="191" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.9">SNAPSHOT</text>
 
-    <text x="524" y="232" font-size="31" font-weight="800" fill="url(#statGrad)" letter-spacing="-0.8">2,020</text>
+    <text x="524" y="232" font-size="31" font-weight="800" fill="url(#statGrad)" letter-spacing="-0.8">2,022</text>
     <text x="625.0" y="219" font-size="12" font-weight="500" fill="#64748b">contributions</text>
-    <text x="625.0" y="234" font-size="12" font-weight="600" fill="#475569">37 repos</text>
+    <text x="625.0" y="234" font-size="12" font-weight="600" fill="#475569">34 repos</text>
 
     <path d="M 718.0 232.4 C 719.9 230.9, 725.6 223.8, 729.5 223.3 C 733.3 222.8, 737.1 228.1, 740.9 229.4 C 744.7 230.6, 748.5 231.5, 752.4 230.9 C 756.2 230.3, 760.0 228.6, 763.8 225.6 C 767.6 222.5, 771.5 214.1, 775.3 212.7 C 779.1 211.3, 782.9 215.5, 786.7 217.2 C 790.5 219.0, 794.4 223.1, 798.2 223.3 C 802.0 223.6, 805.8 221.3, 809.6 218.8 C 813.5 216.2, 817.3 208.8, 821.1 208.1 C 824.9 207.5, 828.7 215.7, 832.5 215.0 C 836.4 214.2, 842.1 205.5, 844.0 203.6 L 844.0 238.0 L 718.0 238.0 Z" fill="url(#waveFill)"/>
     <path d="M 718.0 232.4 C 719.9 230.9, 725.6 223.8, 729.5 223.3 C 733.3 222.8, 737.1 228.1, 740.9 229.4 C 744.7 230.6, 748.5 231.5, 752.4 230.9 C 756.2 230.3, 760.0 228.6, 763.8 225.6 C 767.6 222.5, 771.5 214.1, 775.3 212.7 C 779.1 211.3, 782.9 215.5, 786.7 217.2 C 790.5 219.0, 794.4 223.1, 798.2 223.3 C 802.0 223.6, 805.8 221.3, 809.6 218.8 C 813.5 216.2, 817.3 208.8, 821.1 208.1 C 824.9 207.5, 828.7 215.7, 832.5 215.0 C 836.4 214.2, 842.1 205.5, 844.0 203.6" fill="none" stroke="url(#waveStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>

@@ -1,6 +1,6 @@
 <div align="center">
-  <!-- Single seamless Aurora Frost Glass card (live stats, contribution boxes & winter snow via GitHub Actions) -->
-  <a href="#user-content-top"><img src="./assets/aurora-frost-v4.svg" alt="Seanix — Computer Engineering" width="100%" /></a>
+  <!-- Minimal Aurora Frost Glass card (live GitHub contribution boxes & winter snow via GitHub Actions) -->
+  <a href="#user-content-top"><img src="./assets/aurora-frost-v5.svg" alt="Seanix — Computer Engineering" width="100%" /></a>
 
   <p align="center">
     <a href="https://seanixreal.github.io/"><img src="./assets/btn-portfolio-v2.svg" alt="Portfolio" height="28" valign="middle" /></a>

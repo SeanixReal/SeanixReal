@@ -17,5 +17,10 @@
     <img src="https://komarev.com/ghpvc/?username=seanixreal&label=profile%20views&color=b4a0f2&style=flat" alt="Profile views" height="20" />
   </p>
 
+  <p align="center">
+    <strong>Thanks for stopping by ✦</strong><br />
+    <sub>Built with curiosity by <a href="https://seanixreal.github.io/">Seanix</a> · <a href="#user-content-top">Back to top ↑</a></sub>
+  </p>
+
   <a href="#user-content-top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/footer-snow-dark-v3.svg" /><img src="./assets/footer-snow-light-v3.svg" alt="" width="100%" /></picture></a>
 </div>

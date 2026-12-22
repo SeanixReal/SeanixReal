@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="606 0 100 148" width="100" height="148" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Portfolio">
+  <defs>
+    <clipPath id="outerClip">
+      <rect x="0" y="0" width="970" height="336" rx="18" ry="18"/>
+    </clipPath>
+
+    <!-- Dreamy pastel pink & sky-blue aurora mesh -->
+    <linearGradient id="baseBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd1e6"/>
+      <stop offset="35%" stop-color="#f5f3ff"/>
+      <stop offset="68%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#c4e4ff"/>
+    </linearGradient>
+    <radialGradient id="blobPink" cx="8%" cy="18%" r="44%">
+      <stop offset="0%" stop-color="#ff9ece" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#fbcfe8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobSky" cx="92%" cy="22%" r="44%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobBlueBL" cx="10%" cy="94%" r="36%">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobLavBR" cx="88%" cy="90%" r="36%">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobPearl" cx="50%" cy="22%" r="38%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Frosted glass surfaces -->
+    <linearGradient id="mainGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.74"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#f8fbff" stop-opacity="0.66"/>
+    </linearGradient>
+    <linearGradient id="subGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.52"/>
+    </linearGradient>
+
+    <!-- Personal brand pink -> violet -> sky-blue gradients -->
+    <linearGradient id="sxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="statGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="52%" stop-color="#93a5ff"/>
+      <stop offset="100%" stop-color="#5cc2ff"/>
+    </linearGradient>
+    <linearGradient id="waveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="52%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="waveFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="openPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#fce7f3"/>
+    </linearGradient>
+    <linearGradient id="btnPort" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff1f7"/>
+      <stop offset="100%" stop-color="#e8f3ff"/>
+    </linearGradient>
+
+    <filter id="cardShadow" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#8b9fd9" flood-opacity="0.18"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#f4a8d0" flood-opacity="0.12"/>
+    </filter>
+    <filter id="softShadow" x="-8%" y="-12%" width="116%" height="136%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#94a3b8" flood-opacity="0.12"/>
+    </filter>
+
+    <style>
+      text {
+        font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+      }
+      
+      @keyframes sway {
+        0%   { transform: translateX(-7px); }
+        100% { transform: translateX(7px); }
+      }
+      @keyframes spin {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+        
+      @keyframes fall_806 {
+        0%   { transform: translateY(0px); opacity: 0; }
+        10%  { opacity: 1; }
+        88%  { opacity: 1; }
+        100% { transform: translateY(182px); opacity: 0; }
+      }
+    
+    </style>
+  </defs>
+
+  <g clip-path="url(#outerClip)">
+    <!-- Aurora Mesh Backdrop -->
+    <rect x="0" y="0" width="970" height="336" fill="url(#baseBg)"/>
+    <rect x="0" y="0" width="970" height="336" fill="url(#blobPink)"/>
+    <rect x="0" y="0" width="970" height="336" fill="url(#blobSky)"/>
+    <rect x="0" y="0" width="970" height="336" fill="url(#blobBlueBL)"/>
+    <rect x="0" y="0" width="970" height="336" fill="url(#blobLavBR)"/>
+    <rect x="0" y="0" width="970" height="336" fill="url(#blobPearl)"/>
+
+    <!-- Main Frosted Glass Card -->
+    <g filter="url(#cardShadow)">
+      <rect x="70" y="38" width="830" height="260" rx="22" fill="url(#mainGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.6"/>
+    </g>
+    <rect x="71.5" y="39.5" width="827" height="257" rx="20.5" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9"/>
+
+    <!-- SX Brand Monogram Squircle -->
+    <g filter="url(#softShadow)">
+      <rect x="100" y="68" width="70" height="70" rx="18" fill="rgba(255,255,255,0.90)" stroke="rgba(255,255,255,1)" stroke-width="1.5"/>
+    </g>
+    <g fill="none" stroke="url(#sxGrad)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M131 86 H118 C113.5 86 111 89 111 93.2 C111 97.4 113.5 100.2 118 101.6 L127 104.4 C131.5 105.8 134 108.6 134 112.8 C134 117 131 120 126.5 120 H112"/>
+      <path d="M141 88 L160 118 M160 88 L141 118"/>
+    </g>
+
+    <!-- Name, Handle & Subtitle -->
+    <text x="190" y="101" font-size="33" font-weight="800" fill="#0f172a" letter-spacing="-0.8">Seanix</text>
+    <text x="299" y="100" font-size="18.5" font-weight="500" fill="#64748b">@SeanixReal</text>
+    <text x="190" y="127" font-size="14.5" font-weight="500" fill="#475569">Computer Engineering</text>
+
+    <!-- Top-right CLICKABLE link pills (each inside its own seamless slice!) -->
+    <g filter="url(#softShadow)">
+      <!-- Portfolio (x: 612..702 inside slice 606..706) -->
+      <rect x="612" y="83" width="90" height="32" rx="16" fill="url(#btnPort)" stroke="rgba(255,255,255,0.95)" stroke-width="1.2"/>
+      <rect x="625" y="94" width="13" height="10" rx="2.2" fill="none" stroke="#8b5cf6" stroke-width="1.5"/>
+      <path d="M628.5 94 V92.5 C628.5 91.5 629.5 90.8 631.5 90.8 C633.5 90.8 634.5 91.5 634.5 92.5 V94" fill="none" stroke="#8b5cf6" stroke-width="1.4"/>
+      <text x="644" y="103.5" font-size="12.5" font-weight="600" fill="#1e293b">Portfolio</text>
+
+      <!-- LinkedIn (x: 710..798 inside slice 706..802) -->
+      <rect x="710" y="83" width="88" height="32" rx="16" fill="rgba(240,249,255,0.92)" stroke="rgba(255,255,255,0.95)" stroke-width="1.2"/>
+      <rect x="723" y="92.5" width="13" height="13" rx="2.6" fill="#0284c7"/>
+      <text x="725.4" y="102.6" font-size="9.5" font-weight="800" fill="#ffffff">in</text>
+      <text x="742" y="103.5" font-size="12.5" font-weight="600" fill="#1e293b">LinkedIn</text>
+
+      <!-- Email (x: 806..876 inside slice 802..970) -->
+      <rect x="806" y="83" width="70" height="32" rx="16" fill="rgba(253,242,248,0.92)" stroke="rgba(255,255,255,0.95)" stroke-width="1.2"/>
+      <rect x="819" y="94" width="13" height="10" rx="2" fill="none" stroke="#db2777" stroke-width="1.5"/>
+      <path d="M819.8 95 L825.5 99.6 L831.2 95" fill="none" stroke="#db2777" stroke-width="1.4" stroke-linejoin="round"/>
+      <text x="838" y="103.5" font-size="12.5" font-weight="600" fill="#1e293b">Email</text>
+    </g>
+
+    <!-- Left Inner Panel: TECH STACK -->
+    <g filter="url(#softShadow)">
+      <rect x="100" y="168" width="388" height="114" rx="16" fill="url(#subGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.2"/>
+    </g>
+    <text x="118" y="191" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.9">TECH STACK</text>
+    <g><rect x="116.0" y="206.0" width="103.0" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="129.0" cy="221.0" r="4.2" fill="#3178c6"/><text x="139.0" y="225.5" font-size="12.5" font-weight="600" fill="#1e293b">TypeScript</text></g>
+    <g><rect x="227.0" y="206.0" width="68.5" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="240.0" cy="221.0" r="4.2" fill="#38bdf8"/><text x="250.0" y="225.5" font-size="12.5" font-weight="600" fill="#1e293b">React</text></g>
+    <g><rect x="303.5" y="206.0" width="82.3" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="316.5" cy="221.0" r="4.2" fill="#0f172a"/><text x="326.5" y="225.5" font-size="12.5" font-weight="600" fill="#1e293b">Next.js</text></g>
+    <g><rect x="393.8" y="206.0" width="68.5" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="406.8" cy="221.0" r="4.2" fill="#9333ea"/><text x="416.8" y="225.5" font-size="12.5" font-weight="600" fill="#1e293b">Astro</text></g>
+    <g><rect x="116.0" y="245.0" width="50.0" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="129.0" cy="260.0" r="4.2" fill="#7c3aed"/><text x="139.0" y="264.5" font-size="12.5" font-weight="600" fill="#1e293b">C#</text></g>
+    <g><rect x="174.0" y="245.0" width="50.0" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="187.0" cy="260.0" r="4.2" fill="#64748b"/><text x="197.0" y="264.5" font-size="12.5" font-weight="600" fill="#1e293b">C</text></g>
+    <g><rect x="232.0" y="245.0" width="75.4" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="245.0" cy="260.0" r="4.2" fill="#2563eb"/><text x="255.0" y="264.5" font-size="12.5" font-weight="600" fill="#1e293b">Python</text></g>
+    <g><rect x="315.4" y="245.0" width="54.7" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="328.4" cy="260.0" r="4.2" fill="#f59e0b"/><text x="338.4" y="264.5" font-size="12.5" font-weight="600" fill="#1e293b">SQL</text></g>
+
+    <!-- Right Inner Panel: LIVE SNAPSHOT -->
+    <g filter="url(#softShadow)">
+      <rect x="506" y="168" width="370" height="114" rx="16" fill="url(#subGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.2"/>
+    </g>
+    <text x="524" y="191" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.9">SNAPSHOT</text>
+
+    <text x="524" y="232" font-size="31" font-weight="800" fill="url(#statGrad)" letter-spacing="-0.8">2,020</text>
+    <text x="625.0" y="219" font-size="12" font-weight="500" fill="#64748b">contributions</text>
+    <text x="625.0" y="234" font-size="12" font-weight="600" fill="#475569">37 repos</text>
+
+    <path d="M 718.0 232.4 C 719.9 230.9, 725.6 223.8, 729.5 223.3 C 733.3 222.8, 737.1 228.1, 740.9 229.4 C 744.7 230.6, 748.5 231.5, 752.4 230.9 C 756.2 230.3, 760.0 228.6, 763.8 225.6 C 767.6 222.5, 771.5 214.1, 775.3 212.7 C 779.1 211.3, 782.9 215.5, 786.7 217.2 C 790.5 219.0, 794.4 223.1, 798.2 223.3 C 802.0 223.6, 805.8 221.3, 809.6 218.8 C 813.5 216.2, 817.3 208.8, 821.1 208.1 C 824.9 207.5, 828.7 215.7, 832.5 215.0 C 836.4 214.2, 842.1 205.5, 844.0 203.6 L 844.0 238.0 L 718.0 238.0 Z" fill="url(#waveFill)"/>
+    <path d="M 718.0 232.4 C 719.9 230.9, 725.6 223.8, 729.5 223.3 C 733.3 222.8, 737.1 228.1, 740.9 229.4 C 744.7 230.6, 748.5 231.5, 752.4 230.9 C 756.2 230.3, 760.0 228.6, 763.8 225.6 C 767.6 222.5, 771.5 214.1, 775.3 212.7 C 779.1 211.3, 782.9 215.5, 786.7 217.2 C 790.5 219.0, 794.4 223.1, 798.2 223.3 C 802.0 223.6, 805.8 221.3, 809.6 218.8 C 813.5 216.2, 817.3 208.8, 821.1 208.1 C 824.9 207.5, 828.7 215.7, 832.5 215.0 C 836.4 214.2, 842.1 205.5, 844.0 203.6" fill="none" stroke="url(#waveStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="524" y="264" font-size="12" font-weight="500" fill="#64748b">Chess · Running · Games</text>
+    <rect x="720" y="246" width="136" height="24" rx="12" fill="url(#openPill)" stroke="rgba(255,255,255,0.92)" stroke-width="1"/>
+    <text x="788" y="262" text-anchor="middle" font-size="11" font-weight="600" fill="#3b528c">Open to internships</text>
+
+    <!-- Dynamic Flowing Snowflakes -->
+    <g transform="translate(688.2, -10.0)"><g style="animation: fall_806 5.67s linear -5.07s infinite;"><circle cx="0" cy="0" r="1.4" fill="#ffffff" opacity="0.5" style="animation: sway 3.69s ease-in-out -5.07s infinite alternate;"/></g></g>
+    <g transform="translate(678.4, -10.0)"><g style="animation: fall_806 7.82s linear -3.69s infinite;"><circle cx="0" cy="0" r="2.3" fill="#ffffff" opacity="0.39" style="animation: sway 5.08s ease-in-out -3.69s infinite alternate;"/></g></g>
+  </g>
+</svg>

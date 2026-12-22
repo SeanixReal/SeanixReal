@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """
 Generates Seanix's compact light pink & blue Aurora Frost Glass profile SVG
-with live GitHub contribution stats, repo count, real sparkline curve,
-and optional flowing CSS-animated snowflakes.
+sliced into seamless clickable regions so Portfolio, LinkedIn, and Email work
+directly ON the image inside GitHub README.md!
+
+Also supports live GitHub contribution stats, repo count, real 12-month
+sparkline curve, and auto-winter flowing CSS-animated snowflakes.
 
 Zero third-party dependencies (pure Python 3 stdlib).
 """
@@ -17,12 +20,27 @@ import urllib.request
 from pathlib import Path
 
 USERNAME = os.getenv("GITHUB_USERNAME", "SeanixReal")
-OUT_PATH = Path(os.getenv("OUTPUT_PATH", "assets/aurora-frost-dynamic.svg"))
+OUT_DIR = Path(os.getenv("OUTPUT_DIR", "assets"))
 
 # "auto" = snows in December & January | "on" = always | "off" = never
 SNOW_MODE = os.getenv("SNOW_MODE", "auto").strip().lower()
 
 W, H = 970, 336
+
+# Horizontal split between top hero row (with clickable pills) and bottom panels
+SPLIT_Y = 148
+# Vertical splits across top row matching Portfolio / LinkedIn / Email pill bounds
+# Full card is 970px wide:
+#   top-left:      0..606   (606px -> 62.47%)
+#   btn-portfolio: 606..706 (100px -> 10.31%)  -> https://seanixreal.github.io/
+#   btn-linkedin:  706..802 ( 96px ->  9.90%)  -> https://www.linkedin.com/in/seandelier/
+#   btn-email:     802..970 (168px -> 17.32%)  -> mailto:seanix.apply@gmail.com
+TOP_SLICES = [
+    ("aurora-top-left.svg", 0, 606, "Seanix — Computer Engineering"),
+    ("aurora-btn-portfolio.svg", 606, 706, "Portfolio"),
+    ("aurora-btn-linkedin.svg", 706, 802, "LinkedIn"),
+    ("aurora-btn-email.svg", 802, 970, "Email"),
+]
 
 TECH_STACK = [
     ("TypeScript", "#3178c6"),
@@ -41,7 +59,6 @@ def should_snow() -> bool:
         return True
     if SNOW_MODE in ("off", "false", "0", "no"):
         return False
-    # Auto winter mode: December & January
     return datetime.datetime.now(datetime.timezone.utc).month in (12, 1)
 
 
@@ -87,7 +104,6 @@ def fetch_github_stats(username: str, token: str):
     cal = user["contributionsCollection"]["contributionCalendar"]
     total_contribs = cal["totalContributions"]
 
-    # Collapse ~52 weeks into 12 smooth bucket points for the sparkline wave
     weekly = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]]
     buckets = 12
     points = []
@@ -103,7 +119,6 @@ def fetch_github_stats(username: str, token: str):
 
 
 def smooth_sparkline_paths(values, x0, y0, width, height):
-    """Return smooth cubic Bezier stroke + filled area SVG path strings."""
     n = len(values)
     vmin = min(values)
     vmax = max(values)
@@ -112,12 +127,10 @@ def smooth_sparkline_paths(values, x0, y0, width, height):
     pts = []
     for i, v in enumerate(values):
         x = x0 + (i / max(n - 1, 1)) * width
-        # Map into [y0 + 0.14*h .. y0 + 0.86*h] so stroke never clips
         norm = (v - vmin) / span
         y = y0 + height * (0.86 - norm * 0.72)
         pts.append((x, y))
 
-    # Catmull-Rom to cubic Bezier conversion
     d_line = [f"M {pts[0][0]:.1f} {pts[0][1]:.1f}"]
     for i in range(n - 1):
         p0 = pts[max(0, i - 1)]
@@ -135,79 +148,63 @@ def smooth_sparkline_paths(values, x0, y0, width, height):
     return line_path, area_path
 
 
-def build_snowflakes_svg(enabled: bool):
-    if not enabled:
-        return "", ""
+def make_crystal_arms(r):
+    arms = []
+    for a_deg in (0, 60, 120):
+        ang = math.radians(a_deg)
+        dx, dy = math.cos(ang) * r, math.sin(ang) * r
+        arms.append(f'<line x1="{-dx:.1f}" y1="{-dy:.1f}" x2="{dx:.1f}" y2="{dy:.1f}"/>')
+        for sign in (-1, 1):
+            bx, by = sign * dx * 0.58, sign * dy * 0.58
+            for side in (-1, 1):
+                ba = ang + side * math.radians(48)
+                ex = bx - sign * math.cos(ba) * r * 0.30
+                ey = by - sign * math.sin(ba) * r * 0.30
+                arms.append(f'<line x1="{bx:.1f}" y1="{by:.1f}" x2="{ex:.1f}" y2="{ey:.1f}"/>')
+    return "".join(arms)
 
-    rng = random.Random(20261222)
-    css = """
-      @keyframes fall {
-        0%   { transform: translateY(0px); opacity: 0; }
-        8%   { opacity: 1; }
-        90%  { opacity: 1; }
-        100% { transform: translateY(376px); opacity: 0; }
-      }
-      @keyframes sway {
-        0%   { transform: translateX(-9px); }
-        100% { transform: translateX(9px); }
-      }
-      @keyframes spin {
-        0%   { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-      }
-    """
 
+def build_region_snow(x_min, x_max, y_min, y_max, n_crystals, n_dots, seed):
+    """Build flowing CSS-animated snowflakes strictly within a slice's safe x-bounds."""
+    rng = random.Random(seed)
+    span_y = (y_max - y_min) + 34
     elems = []
-    # Delicate 6-point crystalline flakes (biased toward aurora edges so text stays crisp)
-    for i in range(16):
-        if i < 11:
-            x = rng.choice([rng.uniform(14, 155), rng.uniform(815, 956)])
-            alpha = round(rng.uniform(0.58, 0.90), 2)
-        else:
-            x = rng.uniform(180, 790)
-            alpha = round(rng.uniform(0.32, 0.52), 2)
-
-        r = round(rng.uniform(4.4, 8.2), 1)
-        dur = round(rng.uniform(6.4, 9.8), 2)
+    for _ in range(n_crystals):
+        x = rng.uniform(x_min + 10, x_max - 10)
+        r = round(rng.uniform(4.2, 7.6), 1)
+        alpha = round(rng.uniform(0.45, 0.85), 2)
+        dur = round(rng.uniform(5.2, 8.6), 2)
         delay = round(-rng.uniform(0.0, dur), 2)
         sway_dur = round(dur * 0.62, 2)
-
-        arms = []
-        for a_deg in (0, 60, 120):
-            ang = math.radians(a_deg)
-            dx, dy = math.cos(ang) * r, math.sin(ang) * r
-            arms.append(f'<line x1="{-dx:.1f}" y1="{-dy:.1f}" x2="{dx:.1f}" y2="{dy:.1f}"/>')
-            for sign in (-1, 1):
-                bx, by = sign * dx * 0.58, sign * dy * 0.58
-                for side in (-1, 1):
-                    ba = ang + side * math.radians(48)
-                    ex = bx - sign * math.cos(ba) * r * 0.30
-                    ey = by - sign * math.sin(ba) * r * 0.30
-                    arms.append(f'<line x1="{bx:.1f}" y1="{by:.1f}" x2="{ex:.1f}" y2="{ey:.1f}"/>')
-
+        arms = make_crystal_arms(r)
         elems.append(
-            f'<g transform="translate({x:.1f}, -18)">'
-            f'<g style="animation: fall {dur}s linear {delay}s infinite;">'
+            f'<g transform="translate({x:.1f}, {y_min - 16:.1f})">'
+            f'<g style="animation: fall_{seed} {dur}s linear {delay}s infinite;">'
             f'<g style="animation: sway {sway_dur}s ease-in-out {delay}s infinite alternate;" opacity="{alpha}" stroke="#ffffff" stroke-width="{max(1.0, r*0.2):.2f}" stroke-linecap="round">'
-            f'<g style="animation: spin {dur*1.7:.2f}s linear infinite;">{"".join(arms)}</g>'
+            f'<g style="animation: spin {dur*1.7:.2f}s linear infinite;">{arms}</g>'
             f'</g></g></g>'
         )
-
-    # Soft airy snow dots
-    for _ in range(38):
-        x = rng.uniform(10, W - 10)
-        r = round(rng.uniform(1.4, 3.6), 1)
-        alpha = round(rng.uniform(0.45, 0.88) if (x < 165 or x > 805) else rng.uniform(0.28, 0.52), 2)
-        dur = round(rng.uniform(4.8, 9.2), 2)
+    for _ in range(n_dots):
+        x = rng.uniform(x_min + 6, x_max - 6)
+        r = round(rng.uniform(1.4, 3.3), 1)
+        alpha = round(rng.uniform(0.35, 0.85), 2)
+        dur = round(rng.uniform(4.4, 8.4), 2)
         delay = round(-rng.uniform(0.0, dur), 2)
         sway_dur = round(dur * 0.65, 2)
         elems.append(
-            f'<g transform="translate({x:.1f}, -10)">'
-            f'<g style="animation: fall {dur}s linear {delay}s infinite;">'
+            f'<g transform="translate({x:.1f}, {y_min - 10:.1f})">'
+            f'<g style="animation: fall_{seed} {dur}s linear {delay}s infinite;">'
             f'<circle cx="0" cy="0" r="{r}" fill="#ffffff" opacity="{alpha}" style="animation: sway {sway_dur}s ease-in-out {delay}s infinite alternate;"/>'
             f'</g></g>'
         )
-
+    css = f"""
+      @keyframes fall_{seed} {{
+        0%   {{ transform: translateY(0px); opacity: 0; }}
+        10%  {{ opacity: 1; }}
+        88%  {{ opacity: 1; }}
+        100% {{ transform: translateY({span_y:.0f}px); opacity: 0; }}
+      }}
+    """
     return css, "\n    ".join(elems)
 
 
@@ -216,7 +213,6 @@ def build_tech_chips():
     start_x, start_y = 116, 206
     row_gap, chip_h, chip_gap = 9, 30, 8
 
-    # Measure approximate pill width cleanly for crisp system font layout
     def est_width(label: str) -> float:
         return max(50, len(label) * 6.9 + 34)
 
@@ -237,18 +233,50 @@ def build_tech_chips():
     return "\n    ".join(chips)
 
 
-def render_svg(contribs: int, repos: int, spark_points, snow_enabled: bool) -> str:
+def render_slice_svg(contribs: int, repos: int, spark_points, vx, vy, vw, vh, snow_enabled: bool, label: str) -> str:
     line_path, area_path = smooth_sparkline_paths(spark_points, 718, 198, 126, 40)
-    snow_css, snow_elems = build_snowflakes_svg(snow_enabled)
     tech_chips = build_tech_chips()
     contribs_str = f"{contribs:,}"
     repos_label = f"{repos} repo" if repos == 1 else f"{repos} repos"
-    # Adjust label offset dynamically based on digit width
     label_x = 532 + len(contribs_str) * 18.2 + (2 if "," in contribs_str else 10)
     if contribs < 1000:
         label_x -= 4
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Seanix — Computer Engineering Student ({contribs_str} contributions, {repos_label})">
+    snow_css = ""
+    snow_elems = ""
+    if snow_enabled:
+        base_css = """
+      @keyframes sway {
+        0%   { transform: translateX(-7px); }
+        100% { transform: translateX(7px); }
+      }
+      @keyframes spin {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+        """
+        # Tailored snow inside this slice (avoids harsh mid-flake cuts on button seams!)
+        if vy == 0 and vw >= 500:  # top-left hero slice
+            c1, e1 = build_region_snow(10, 145, 0, SPLIT_Y, 4, 10, 101)
+            c2, e2 = build_region_snow(175, 585, 0, SPLIT_Y, 2, 7, 102)
+            snow_css = base_css + c1 + c2
+            snow_elems = e1 + "\n    " + e2
+        elif vy == 0 and vx >= 800:  # top-right email slice (snow along right aurora edge)
+            c1, e1 = build_region_snow(895, 960, 0, SPLIT_Y, 3, 9, 103)
+            snow_css = base_css + c1
+            snow_elems = e1
+        elif vy == 0:  # portfolio/linkedin button slices (keep crisp & clean, subtle tiny dots only)
+            c1, e1 = build_region_snow(vx + 6, vx + vw - 6, 0, SPLIT_Y, 0, 2, 200 + vx)
+            snow_css = base_css + c1
+            snow_elems = e1
+        elif vy > 0:  # full-width bottom slice
+            c1, e1 = build_region_snow(10, 145, SPLIT_Y, H, 5, 11, 301)
+            c2, e2 = build_region_snow(825, 960, SPLIT_Y, H, 5, 11, 302)
+            c3, e3 = build_region_snow(175, 795, SPLIT_Y, H, 2, 8, 303)
+            snow_css = base_css + c1 + c2 + c3
+            snow_elems = e1 + "\n    " + e2 + "\n    " + e3
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx} {vy} {vw} {vh}" width="{vw}" height="{vh}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{label}">
   <defs>
     <clipPath id="outerClip">
       <rect x="0" y="0" width="{W}" height="{H}" rx="18" ry="18"/>
@@ -324,7 +352,6 @@ def render_svg(contribs: int, repos: int, spark_points, snow_enabled: bool) -> s
       <stop offset="100%" stop-color="#e8f3ff"/>
     </linearGradient>
 
-    <!-- Soft ambient glass shadows -->
     <filter id="cardShadow" x="-8%" y="-10%" width="116%" height="130%">
       <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#8b9fd9" flood-opacity="0.18"/>
       <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#f4a8d0" flood-opacity="0.12"/>
@@ -354,14 +381,12 @@ def render_svg(contribs: int, repos: int, spark_points, snow_enabled: bool) -> s
     <g filter="url(#cardShadow)">
       <rect x="70" y="38" width="830" height="260" rx="22" fill="url(#mainGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.6"/>
     </g>
-    <!-- Subtle inner specular rim -->
     <rect x="71.5" y="39.5" width="827" height="257" rx="20.5" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9"/>
 
     <!-- SX Brand Monogram Squircle -->
     <g filter="url(#softShadow)">
       <rect x="100" y="68" width="70" height="70" rx="18" fill="rgba(255,255,255,0.90)" stroke="rgba(255,255,255,1)" stroke-width="1.5"/>
     </g>
-    <!-- Stylized geometric SX ribbon mark -->
     <g fill="none" stroke="url(#sxGrad)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
       <path d="M131 86 H118 C113.5 86 111 89 111 93.2 C111 97.4 113.5 100.2 118 101.6 L127 104.4 C131.5 105.8 134 108.6 134 112.8 C134 117 131 120 126.5 120 H112"/>
       <path d="M141 88 L160 118 M160 88 L141 118"/>
@@ -370,20 +395,23 @@ def render_svg(contribs: int, repos: int, spark_points, snow_enabled: bool) -> s
     <!-- Name, Handle & Subtitle -->
     <text x="190" y="101" font-size="33" font-weight="800" fill="#0f172a" letter-spacing="-0.8">Seanix</text>
     <text x="299" y="100" font-size="18.5" font-weight="500" fill="#64748b">@SeanixReal</text>
-    <text x="190" y="127" font-size="14" font-weight="500" fill="#475569">Computer Engineering Student · Building web &amp; desktop experiences</text>
+    <text x="190" y="127" font-size="14.5" font-weight="500" fill="#475569">Computer Engineering</text>
 
-    <!-- Top-right glass link pills (visual preview — clickable links sit right below in README) -->
+    <!-- Top-right CLICKABLE link pills (each inside its own seamless slice!) -->
     <g filter="url(#softShadow)">
+      <!-- Portfolio (x: 612..702 inside slice 606..706) -->
       <rect x="612" y="83" width="90" height="32" rx="16" fill="url(#btnPort)" stroke="rgba(255,255,255,0.95)" stroke-width="1.2"/>
       <rect x="625" y="94" width="13" height="10" rx="2.2" fill="none" stroke="#8b5cf6" stroke-width="1.5"/>
       <path d="M628.5 94 V92.5 C628.5 91.5 629.5 90.8 631.5 90.8 C633.5 90.8 634.5 91.5 634.5 92.5 V94" fill="none" stroke="#8b5cf6" stroke-width="1.4"/>
       <text x="644" y="103.5" font-size="12.5" font-weight="600" fill="#1e293b">Portfolio</text>
 
+      <!-- LinkedIn (x: 710..798 inside slice 706..802) -->
       <rect x="710" y="83" width="88" height="32" rx="16" fill="rgba(240,249,255,0.92)" stroke="rgba(255,255,255,0.95)" stroke-width="1.2"/>
       <rect x="723" y="92.5" width="13" height="13" rx="2.6" fill="#0284c7"/>
       <text x="725.4" y="102.6" font-size="9.5" font-weight="800" fill="#ffffff">in</text>
       <text x="742" y="103.5" font-size="12.5" font-weight="600" fill="#1e293b">LinkedIn</text>
 
+      <!-- Email (x: 806..876 inside slice 802..970) -->
       <rect x="806" y="83" width="70" height="32" rx="16" fill="rgba(253,242,248,0.92)" stroke="rgba(255,255,255,0.95)" stroke-width="1.2"/>
       <rect x="819" y="94" width="13" height="10" rx="2" fill="none" stroke="#db2777" stroke-width="1.5"/>
       <path d="M819.8 95 L825.5 99.6 L831.2 95" fill="none" stroke="#db2777" stroke-width="1.4" stroke-linejoin="round"/>
@@ -403,21 +431,18 @@ def render_svg(contribs: int, repos: int, spark_points, snow_enabled: bool) -> s
     </g>
     <text x="524" y="191" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.9">SNAPSHOT</text>
 
-    <!-- Dynamic Live Stats -->
     <text x="524" y="232" font-size="31" font-weight="800" fill="url(#statGrad)" letter-spacing="-0.8">{contribs_str}</text>
     <text x="{label_x:.1f}" y="219" font-size="12" font-weight="500" fill="#64748b">contributions</text>
     <text x="{label_x:.1f}" y="234" font-size="12" font-weight="600" fill="#475569">{repos_label}</text>
 
-    <!-- Dynamic 12-month Sparkline Curve -->
     <path d="{area_path}" fill="url(#waveFill)"/>
     <path d="{line_path}" fill="none" stroke="url(#waveStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <!-- Bottom row: Interests + Status Pill -->
     <text x="524" y="264" font-size="12" font-weight="500" fill="#64748b">Chess · Running · Games</text>
     <rect x="720" y="246" width="136" height="24" rx="12" fill="url(#openPill)" stroke="rgba(255,255,255,0.92)" stroke-width="1"/>
     <text x="788" y="262" text-anchor="middle" font-size="11" font-weight="600" fill="#3b528c">Open to internships</text>
 
-    <!-- Dynamic Flowing Snowflakes (auto-active in Dec & Jan) -->
+    <!-- Dynamic Flowing Snowflakes -->
     {snow_elems}
   </g>
 </svg>
@@ -433,18 +458,28 @@ def main():
     if args.demo or not token:
         if not args.demo and not token:
             print("No GITHUB_TOKEN found; falling back to demo stats.")
-        contribs = 2030
-        repos = 34
+        contribs = 2020
+        repos = 37
         spark = [26, 38, 30, 28, 35, 52, 46, 38, 44, 58, 49, 64]
     else:
         contribs, repos, spark = fetch_github_stats(USERNAME, token)
         print(f"Fetched live stats for {USERNAME}: {contribs:,} contributions, {repos} public repos")
 
     snow_on = should_snow()
-    svg = render_svg(contribs, repos, spark, snow_enabled=snow_on)
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(svg, encoding="utf-8")
-    print(f"Wrote {OUT_PATH} ({OUT_PATH.stat().st_size // 1024} KB, snow={'ON' if snow_on else 'OFF'})")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Top row clickable slices
+    for fname, x0, x1, label in TOP_SLICES:
+        svg = render_slice_svg(contribs, repos, spark, x0, 0, x1 - x0, SPLIT_Y, snow_on, label)
+        out = OUT_DIR / fname
+        out.write_text(svg, encoding="utf-8")
+        print(f"Wrote {out} ({out.stat().st_size // 1024} KB)")
+
+    # Bottom full-width slice
+    bottom_svg = render_slice_svg(contribs, repos, spark, 0, SPLIT_Y, W, H - SPLIT_Y, snow_on, "Tech stack and GitHub stats")
+    bottom_out = OUT_DIR / "aurora-bottom.svg"
+    bottom_out.write_text(bottom_svg, encoding="utf-8")
+    print(f"Wrote {bottom_out} ({bottom_out.stat().st_size // 1024} KB, snow={'ON' if snow_on else 'OFF'})")
 
 
 if __name__ == "__main__":

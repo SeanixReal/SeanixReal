@@ -1,6 +1,6 @@
 <div align="center">
   <!-- Clean Aurora Frost Glass card (real GitHub stats, heatmap & winter snow via GitHub Actions) -->
-  <a href="#user-content-top"><img src="./assets/aurora-frost-v6.svg" alt="Seanix — Computer Engineering" width="100%" /></a>
+  <a href="#user-content-top"><img src="./assets/aurora-frost-v7.svg" alt="Seanix — Computer Engineering" width="100%" /></a>
 
   <br />
   <br />

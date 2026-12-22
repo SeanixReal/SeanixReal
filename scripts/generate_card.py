@@ -22,7 +22,7 @@ from pathlib import Path
 
 USERNAME = os.getenv("GITHUB_USERNAME", "SeanixReal")
 OUT_DIR = Path(os.getenv("OUTPUT_DIR", "assets"))
-CARD_FILENAME = "aurora-frost-v6.svg"
+CARD_FILENAME = "aurora-frost-v7.svg"
 
 # "auto" = snows in December & January | "on" = always | "off" = never
 SNOW_MODE = os.getenv("SNOW_MODE", "auto").strip().lower()
@@ -299,22 +299,6 @@ def build_tech_chips() -> str:
     return "\n    ".join(elems)
 
 
-def make_crystal_arms(r):
-    arms = []
-    for a_deg in (0, 60, 120):
-        ang = math.radians(a_deg)
-        dx, dy = math.cos(ang) * r, math.sin(ang) * r
-        arms.append(f'<line x1="{-dx:.1f}" y1="{-dy:.1f}" x2="{dx:.1f}" y2="{dy:.1f}"/>')
-        for sign in (-1, 1):
-            bx, by = sign * dx * 0.58, sign * dy * 0.58
-            for side in (-1, 1):
-                ba = ang + side * math.radians(48)
-                ex = bx - sign * math.cos(ba) * r * 0.30
-                ey = by - sign * math.sin(ba) * r * 0.30
-                arms.append(f'<line x1="{bx:.1f}" y1="{by:.1f}" x2="{ex:.1f}" y2="{ey:.1f}"/>')
-    return "".join(arms)
-
-
 def build_snowflakes_svg(enabled: bool):
     if not enabled:
         return "", ""
@@ -323,53 +307,55 @@ def build_snowflakes_svg(enabled: bool):
     css = """
       @keyframes fall {
         0%   { transform: translateY(0px); opacity: 0; }
-        8%   { opacity: 1; }
-        90%  { opacity: 1; }
+        12%  { opacity: 1; }
+        88%  { opacity: 1; }
         100% { transform: translateY(316px); opacity: 0; }
       }
       @keyframes sway {
         0%   { transform: translateX(-8px); }
         100% { transform: translateX(8px); }
       }
-      @keyframes spin {
-        0%   { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
+      @keyframes swayAlt {
+        0%   { transform: translateX(9px); }
+        100% { transform: translateX(-9px); }
       }
     """
 
     elems = []
-    for i in range(16):
-        if i < 11:
-            x = rng.choice([rng.uniform(12, 56), rng.uniform(914, 958)])
-            alpha = round(rng.uniform(0.60, 0.92), 2)
+    # Soft out-of-focus background bokeh circles (matches footer snowfall!)
+    for i in range(18):
+        if i < 12:
+            x = rng.choice([rng.uniform(10, 60), rng.uniform(910, 960)])
+            alpha = round(rng.uniform(0.42, 0.72), 2)
         else:
-            x = rng.uniform(140, 840)
-            alpha = round(rng.uniform(0.26, 0.44), 2)
+            x = rng.uniform(120, 850)
+            alpha = round(rng.uniform(0.20, 0.36), 2)
 
-        r = round(rng.uniform(4.2, 7.8), 1)
-        dur = round(rng.uniform(5.8, 9.0), 2)
+        r = round(rng.uniform(2.8, 5.2), 1)
+        dur = round(rng.uniform(6.4, 10.6), 2)
         delay = round(-rng.uniform(0.0, dur), 2)
+        sway_name = "sway" if i % 2 == 0 else "swayAlt"
         sway_dur = round(dur * 0.62, 2)
-        arms = make_crystal_arms(r)
         elems.append(
-            f'<g transform="translate({x:.1f}, -18)">'
+            f'<g transform="translate({x:.1f}, -16)">'
             f'<g style="animation: fall {dur}s linear {delay}s infinite;">'
-            f'<g style="animation: sway {sway_dur}s ease-in-out {delay}s infinite alternate;" opacity="{alpha}" stroke="#ffffff" stroke-width="{max(1.0, r*0.2):.2f}" stroke-linecap="round">'
-            f'<g style="animation: spin {dur*1.7:.2f}s linear infinite;">{arms}</g>'
-            f'</g></g></g>'
+            f'<circle cx="0" cy="0" r="{r}" fill="#ffffff" opacity="{alpha}" filter="url(#flakeBlur)" style="animation: {sway_name} {sway_dur}s ease-in-out {delay}s infinite alternate;"/>'
+            f'</g></g>'
         )
 
-    for _ in range(38):
+    # Crisp airy foreground circle snowflakes
+    for i in range(44):
         x = rng.uniform(8, W - 8)
-        r = round(rng.uniform(1.3, 3.4), 1)
-        alpha = round(rng.uniform(0.45, 0.88) if (x < 68 or x > 902) else rng.uniform(0.24, 0.45), 2)
-        dur = round(rng.uniform(4.5, 8.6), 2)
+        r = round(rng.uniform(1.2, 3.0), 2)
+        alpha = round(rng.uniform(0.50, 0.90) if (x < 68 or x > 902) else rng.uniform(0.24, 0.44), 2)
+        dur = round(rng.uniform(4.4, 8.8), 2)
         delay = round(-rng.uniform(0.0, dur), 2)
+        sway_name = "sway" if i % 2 == 0 else "swayAlt"
         sway_dur = round(dur * 0.65, 2)
         elems.append(
             f'<g transform="translate({x:.1f}, -10)">'
             f'<g style="animation: fall {dur}s linear {delay}s infinite;">'
-            f'<circle cx="0" cy="0" r="{r}" fill="#ffffff" opacity="{alpha}" style="animation: sway {sway_dur}s ease-in-out {delay}s infinite alternate;"/>'
+            f'<circle cx="0" cy="0" r="{r}" fill="#ffffff" opacity="{alpha}" style="animation: {sway_name} {sway_dur}s ease-in-out {delay}s infinite alternate;"/>'
             f'</g></g>'
         )
 
@@ -463,6 +449,9 @@ def render_card_svg(contribs: int, repos: int, spark_points, weeks_days, snow_en
     </filter>
     <filter id="softShadow" x="-8%" y="-14%" width="116%" height="138%">
       <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#94a3b8" flood-opacity="0.12"/>
+    </filter>
+    <filter id="flakeBlur" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="1.4"/>
     </filter>
 
     <style>

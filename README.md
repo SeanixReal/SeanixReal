@@ -3,6 +3,8 @@ Hi! I'm Seanix, a 3rd-year Computer Engineering student.
 Outside of coding I play chess, run, and play video games. I'm friendly, curious, and always up for collabs, internships, or mentorship.
 Feel free to connect!
 
+**Contact:** [seanix.apply@gmail.com](mailto:seanix.apply@gmail.com)
+
 ![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white)
 ![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white)
 ![HTML](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 30" width="104" height="30" role="img" aria-label="Portfolio">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf5ff"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+    <linearGradient id="bGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8b4fe" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="topSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.75)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="102.50" height="28.5" rx="14.25" fill="url(#bg)" stroke="url(#bGrad)" stroke-width="1.15"/>
+  <rect x="2" y="1.5" width="100" height="12" rx="9" fill="url(#topSheen)"/>
+  <g fill="none" stroke="#7c3aed" stroke-width="1.45" stroke-linecap="round"><circle cx="19" cy="15" r="6.2"/><ellipse cx="19" cy="15" rx="2.7" ry="6.2"/><line x1="12.8" y1="15" x2="25.2" y2="15"/></g>
+  <text x="32.5" y="19.3" font-size="12.2" font-weight="600" fill="#1e293b" font-family="Inter, Segoe UI, -apple-system, Helvetica, Arial, sans-serif" letter-spacing="0.05">Portfolio</text>
+</svg>

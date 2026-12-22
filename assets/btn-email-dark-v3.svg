@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82 30" width="82" height="30" role="img" aria-label="Email">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#291829"/>
+      <stop offset="100%" stop-color="#1e1930"/>
+    </linearGradient>
+    <linearGradient id="bGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="topSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.08)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="80.50" height="28.5" rx="14.25" fill="url(#bg)" stroke="url(#bGrad)" stroke-width="1.15"/>
+  <rect x="2" y="1.5" width="78" height="12" rx="9" fill="url(#topSheen)"/>
+  <rect x="13" y="10.2" width="12.8" height="9.6" rx="2.1" fill="none" stroke="#f472b6" stroke-width="1.4"/><path d="M13.8 11.1 L19.4 15.5 L25.0 11.1" fill="none" stroke="#f472b6" stroke-width="1.35" stroke-linejoin="round"/>
+  <text x="32.5" y="19.3" font-size="12.2" font-weight="600" fill="#f1f5f9" font-family="Inter, Segoe UI, -apple-system, Helvetica, Arial, sans-serif" letter-spacing="0.05">Email</text>
+</svg>

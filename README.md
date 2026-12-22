@@ -16,4 +16,6 @@
   <p align="center">
     <img src="https://komarev.com/ghpvc/?username=seanixreal&label=profile%20views&color=b4a0f2&style=flat" alt="Profile views" height="20" />
   </p>
+
+  <a href="#user-content-top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/footer-snow-dark.svg" /><img src="./assets/footer-snow-light.svg" alt="Seanix" width="100%" /></picture></a>
 </div>

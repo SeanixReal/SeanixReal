@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 56" width="970" height="56" role="img" aria-label="Seanix">
+  <defs>
+    <clipPath id="fallClip">
+      <rect x="0" y="0" width="970" height="30" />
+    </clipPath>
+    <linearGradient id="snowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f5dceb"/>
+      <stop offset="48%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#cde9ff"/>
+    </linearGradient>
+    <linearGradient id="edgeFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#b4a0f2" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.22"/>
+    </linearGradient>
+    <style>
+      @keyframes snowFall {
+        0%   { transform: translateY(0px); opacity: 0; }
+        15%  { opacity: 1; }
+        82%  { opacity: 0.9; }
+        100% { transform: translateY(32px); opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <!-- Gentle falling snow dots above the snowbank -->
+  <g clip-path="url(#fallClip)">
+    <circle cx="850.5" cy="-4" r="2.12" fill="#e2e8f0" opacity="0.44" style="animation: snowFall 8.18s linear -6.13s infinite;"/>
+    <circle cx="177.3" cy="-4" r="1.2" fill="#e2e8f0" opacity="0.61" style="animation: snowFall 4.52s linear -2.65s infinite;"/>
+    <circle cx="411.5" cy="-4" r="1.95" fill="#e2e8f0" opacity="0.67" style="animation: snowFall 7.93s linear -1.92s infinite;"/>
+    <circle cx="916.8" cy="-4" r="1.24" fill="#e2e8f0" opacity="0.78" style="animation: snowFall 5.01s linear -1.98s infinite;"/>
+    <circle cx="427.0" cy="-4" r="1.55" fill="#e2e8f0" opacity="0.4" style="animation: snowFall 8.02s linear -0.1s infinite;"/>
+    <circle cx="440.5" cy="-4" r="2.13" fill="#e2e8f0" opacity="0.77" style="animation: snowFall 8.01s linear -7.31s infinite;"/>
+    <circle cx="829.4" cy="-4" r="2.12" fill="#e2e8f0" opacity="0.71" style="animation: snowFall 6.38s linear -1.89s infinite;"/>
+    <circle cx="465.4" cy="-4" r="2.17" fill="#e2e8f0" opacity="0.77" style="animation: snowFall 7.04s linear -4.03s infinite;"/>
+    <circle cx="509.9" cy="-4" r="1.14" fill="#e2e8f0" opacity="0.38" style="animation: snowFall 8.2s linear -5.84s infinite;"/>
+    <circle cx="770.3" cy="-4" r="2.01" fill="#e2e8f0" opacity="0.44" style="animation: snowFall 5.39s linear -4.12s infinite;"/>
+    <circle cx="160.1" cy="-4" r="1.08" fill="#e2e8f0" opacity="0.55" style="animation: snowFall 7.86s linear -4.66s infinite;"/>
+    <circle cx="859.7" cy="-4" r="1.33" fill="#e2e8f0" opacity="0.72" style="animation: snowFall 6.43s linear -4.82s infinite;"/>
+    <circle cx="647.5" cy="-4" r="1.93" fill="#e2e8f0" opacity="0.65" style="animation: snowFall 7.98s linear -3.35s infinite;"/>
+    <circle cx="792.9" cy="-4" r="1.62" fill="#e2e8f0" opacity="0.65" style="animation: snowFall 7.0s linear -6.05s infinite;"/>
+    <circle cx="419.3" cy="-4" r="1.75" fill="#e2e8f0" opacity="0.56" style="animation: snowFall 4.66s linear -3.02s infinite;"/>
+    <circle cx="372.7" cy="-4" r="1.37" fill="#e2e8f0" opacity="0.5" style="animation: snowFall 6.68s linear -4.98s infinite;"/>
+    <circle cx="158.9" cy="-4" r="1.11" fill="#e2e8f0" opacity="0.68" style="animation: snowFall 4.65s linear -0.61s infinite;"/>
+    <circle cx="81.3" cy="-4" r="1.28" fill="#e2e8f0" opacity="0.58" style="animation: snowFall 7.27s linear -0.87s infinite;"/>
+    <circle cx="619.7" cy="-4" r="1.4" fill="#e2e8f0" opacity="0.6" style="animation: snowFall 7.37s linear -5.61s infinite;"/>
+    <circle cx="788.1" cy="-4" r="1.94" fill="#e2e8f0" opacity="0.61" style="animation: snowFall 7.74s linear -7.67s infinite;"/>
+  </g>
+
+  <!-- Accumulated frosted snowbank ridge -->
+  <path d="M 0.0 30.0 L 0.0 30.0 L 8.8 25.0 L 17.6 21.9 L 26.5 20.8 L 35.3 20.9 L 44.1 21.7 L 52.9 21.9 L 61.7 22.4 L 70.5 21.7 L 79.4 21.9 L 88.2 22.0 L 97.0 22.1 L 105.8 22.7 L 114.6 22.3 L 123.5 21.3 L 132.3 20.9 L 141.1 21.4 L 149.9 22.0 L 158.7 23.2 L 167.5 25.4 L 176.4 25.6 L 185.2 26.0 L 194.0 26.2 L 202.8 26.3 L 211.6 25.8 L 220.5 26.7 L 229.3 26.9 L 238.1 26.3 L 246.9 24.5 L 255.7 23.4 L 264.5 22.5 L 273.4 22.5 L 282.2 23.2 L 291.0 23.4 L 299.8 24.2 L 308.6 23.8 L 317.5 23.0 L 326.3 22.6 L 335.1 22.2 L 343.9 22.5 L 352.7 22.3 L 361.5 22.3 L 370.4 21.0 L 379.2 19.8 L 388.0 19.2 L 396.8 19.1 L 405.6 20.1 L 414.5 21.1 L 423.3 21.8 L 432.1 22.6 L 440.9 22.8 L 449.7 23.3 L 458.5 23.8 L 467.4 24.1 L 476.2 25.1 L 485.0 25.3 L 493.8 25.2 L 502.6 23.8 L 511.5 23.7 L 520.3 23.4 L 529.1 23.5 L 537.9 24.8 L 546.7 25.6 L 555.5 25.8 L 564.4 25.5 L 573.2 25.3 L 582.0 25.8 L 590.8 26.2 L 599.6 26.1 L 608.5 25.8 L 617.3 24.7 L 626.1 22.5 L 634.9 21.1 L 643.7 20.7 L 652.5 20.2 L 661.4 20.8 L 670.2 20.8 L 679.0 21.3 L 687.8 21.3 L 696.6 21.2 L 705.5 21.1 L 714.3 22.0 L 723.1 22.4 L 731.9 22.5 L 740.7 22.7 L 749.5 22.1 L 758.4 20.5 L 767.2 20.6 L 776.0 21.3 L 784.8 22.3 L 793.6 23.3 L 802.5 23.6 L 811.3 23.9 L 820.1 24.5 L 828.9 25.4 L 837.7 26.0 L 846.5 26.4 L 855.4 27.4 L 864.2 26.8 L 873.0 26.0 L 881.8 25.5 L 890.6 23.8 L 899.5 23.4 L 908.3 23.6 L 917.1 24.1 L 925.9 23.8 L 934.7 23.9 L 943.5 23.4 L 952.4 24.3 L 961.2 26.1 L 970.0 30.0 L 970.0 30.0 Z" fill="url(#snowGrad)"/>
+  <path d="M 0.0 30.0 L 8.8 25.0 L 17.6 21.9 L 26.5 20.8 L 35.3 20.9 L 44.1 21.7 L 52.9 21.9 L 61.7 22.4 L 70.5 21.7 L 79.4 21.9 L 88.2 22.0 L 97.0 22.1 L 105.8 22.7 L 114.6 22.3 L 123.5 21.3 L 132.3 20.9 L 141.1 21.4 L 149.9 22.0 L 158.7 23.2 L 167.5 25.4 L 176.4 25.6 L 185.2 26.0 L 194.0 26.2 L 202.8 26.3 L 211.6 25.8 L 220.5 26.7 L 229.3 26.9 L 238.1 26.3 L 246.9 24.5 L 255.7 23.4 L 264.5 22.5 L 273.4 22.5 L 282.2 23.2 L 291.0 23.4 L 299.8 24.2 L 308.6 23.8 L 317.5 23.0 L 326.3 22.6 L 335.1 22.2 L 343.9 22.5 L 352.7 22.3 L 361.5 22.3 L 370.4 21.0 L 379.2 19.8 L 388.0 19.2 L 396.8 19.1 L 405.6 20.1 L 414.5 21.1 L 423.3 21.8 L 432.1 22.6 L 440.9 22.8 L 449.7 23.3 L 458.5 23.8 L 467.4 24.1 L 476.2 25.1 L 485.0 25.3 L 493.8 25.2 L 502.6 23.8 L 511.5 23.7 L 520.3 23.4 L 529.1 23.5 L 537.9 24.8 L 546.7 25.6 L 555.5 25.8 L 564.4 25.5 L 573.2 25.3 L 582.0 25.8 L 590.8 26.2 L 599.6 26.1 L 608.5 25.8 L 617.3 24.7 L 626.1 22.5 L 634.9 21.1 L 643.7 20.7 L 652.5 20.2 L 661.4 20.8 L 670.2 20.8 L 679.0 21.3 L 687.8 21.3 L 696.6 21.2 L 705.5 21.1 L 714.3 22.0 L 723.1 22.4 L 731.9 22.5 L 740.7 22.7 L 749.5 22.1 L 758.4 20.5 L 767.2 20.6 L 776.0 21.3 L 784.8 22.3 L 793.6 23.3 L 802.5 23.6 L 811.3 23.9 L 820.1 24.5 L 828.9 25.4 L 837.7 26.0 L 846.5 26.4 L 855.4 27.4 L 864.2 26.8 L 873.0 26.0 L 881.8 25.5 L 890.6 23.8 L 899.5 23.4 L 908.3 23.6 L 917.1 24.1 L 925.9 23.8 L 934.7 23.9 L 943.5 23.4 L 952.4 24.3 L 961.2 26.1 L 970.0 30.0" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="0.9" stroke-linejoin="round"/>
+
+  <!-- Subtle bottom shelf line matching reference ledge -->
+  <rect x="0.6" y="30" width="968.8" height="4.5" rx="2.25" fill="#161b22" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/>
+  <rect x="2" y="30.5" width="966" height="1.2" rx="0.6" fill="url(#edgeFade)"/>
+
+  <!-- Quiet brand footer: just Seanix -->
+  <text x="485" y="51" text-anchor="middle" font-size="11.5" font-weight="500" letter-spacing="2.4" fill="#8b949e" font-family="Inter, Segoe UI, -apple-system, Helvetica, Arial, sans-serif">Seanix</text>
+</svg>

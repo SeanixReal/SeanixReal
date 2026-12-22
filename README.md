@@ -3,12 +3,14 @@
   <a href="#user-content-top"><img src="./assets/aurora-frost-v6.svg" alt="Seanix — Computer Engineering" width="100%" /></a>
 
   <p align="center">
-    <a href="https://seanixreal.github.io/"><img src="./assets/btn-portfolio-v2.svg" alt="Portfolio" height="28" valign="middle" /></a>
+    <a href="https://seanixreal.github.io/"><img src="./assets/btn-portfolio-v2.svg" alt="Portfolio" height="28" /></a>
     &nbsp;
-    <a href="https://www.linkedin.com/in/seandelier/"><img src="./assets/btn-linkedin-v2.svg" alt="LinkedIn" height="28" valign="middle" /></a>
+    <a href="https://www.linkedin.com/in/seandelier/"><img src="./assets/btn-linkedin-v2.svg" alt="LinkedIn" height="28" /></a>
     &nbsp;
-    <a href="mailto:seanix.apply@gmail.com"><img src="./assets/btn-email-v2.svg" alt="Email" height="28" valign="middle" /></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <img src="https://komarev.com/ghpvc/?username=seanixreal&label=profile%20views&color=93a5ff&style=flat-square" alt="Profile views" height="22" valign="middle" />
+    <a href="mailto:seanix.apply@gmail.com"><img src="./assets/btn-email-v2.svg" alt="Email" height="28" /></a>
+  </p>
+
+  <p align="center">
+    <img src="https://komarev.com/ghpvc/?username=seanixreal&label=profile%20views&color=93a5ff&style=flat-square" alt="Profile views" height="20" />
   </p>
 </div>

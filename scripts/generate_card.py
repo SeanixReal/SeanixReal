@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Generates Seanix's compact light pink & blue Aurora Frost Glass profile SVG
-sliced into seamless clickable regions so Portfolio, LinkedIn, and Email work
-directly ON the image inside GitHub README.md!
-
-Also supports live GitHub contribution stats, repo count, real 12-month
-sparkline curve, and auto-winter flowing CSS-animated snowflakes.
+Generates Seanix's single seamless light pink & blue Aurora Frost Glass profile SVG
+(zero slice seams forever!) with:
+- Exact interlocking hexagonal SX brand logo
+- Live GitHub contribution count, public owned repo count, and 12-month sparkline
+- Flowing CSS-animated snowflakes (auto-enabled in Dec & Jan)
+- Matching frosted pill SVG buttons (Portfolio, LinkedIn, Email) placed cleanly below
 
 Zero third-party dependencies (pure Python 3 stdlib).
 """
@@ -21,26 +21,12 @@ from pathlib import Path
 
 USERNAME = os.getenv("GITHUB_USERNAME", "SeanixReal")
 OUT_DIR = Path(os.getenv("OUTPUT_DIR", "assets"))
+CARD_FILENAME = "aurora-frost-v3.svg"
 
 # "auto" = snows in December & January | "on" = always | "off" = never
 SNOW_MODE = os.getenv("SNOW_MODE", "auto").strip().lower()
 
-W, H = 970, 336
-
-# Horizontal split between top hero row (with clickable pills) and bottom panels
-SPLIT_Y = 148
-# Vertical splits across top row matching Portfolio / LinkedIn / Email pill bounds
-# Full card is 970px wide:
-#   top-left:      0..606   (606px -> 62.47%)
-#   btn-portfolio: 606..706 (100px -> 10.31%)  -> https://seanixreal.github.io/
-#   btn-linkedin:  706..802 ( 96px ->  9.90%)  -> https://www.linkedin.com/in/seandelier/
-#   btn-email:     802..970 (168px -> 17.32%)  -> mailto:seanix.apply@gmail.com
-TOP_SLICES = [
-    ("aurora-top-left.svg", 0, 606, "Seanix — Computer Engineering"),
-    ("aurora-btn-portfolio.svg", 606, 706, "Portfolio"),
-    ("aurora-btn-linkedin.svg", 706, 802, "LinkedIn"),
-    ("aurora-btn-email.svg", 802, 970, "Email"),
-]
+W, H = 970, 326
 
 TECH_STACK = [
     ("TypeScript", "#3178c6"),
@@ -164,53 +150,72 @@ def make_crystal_arms(r):
     return "".join(arms)
 
 
-def build_region_snow(x_min, x_max, y_min, y_max, n_crystals, n_dots, seed):
-    """Build flowing CSS-animated snowflakes strictly within a slice's safe x-bounds."""
-    rng = random.Random(seed)
-    span_y = (y_max - y_min) + 34
+def build_snowflakes_svg(enabled: bool):
+    if not enabled:
+        return "", ""
+
+    rng = random.Random(20261222)
+    css = """
+      @keyframes fall {
+        0%   { transform: translateY(0px); opacity: 0; }
+        8%   { opacity: 1; }
+        90%  { opacity: 1; }
+        100% { transform: translateY(366px); opacity: 0; }
+      }
+      @keyframes sway {
+        0%   { transform: translateX(-9px); }
+        100% { transform: translateX(9px); }
+      }
+      @keyframes spin {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    """
+
     elems = []
-    for _ in range(n_crystals):
-        x = rng.uniform(x_min + 10, x_max - 10)
-        r = round(rng.uniform(4.2, 7.6), 1)
-        alpha = round(rng.uniform(0.45, 0.85), 2)
-        dur = round(rng.uniform(5.2, 8.6), 2)
+    # Delicate 6-point crystalline flakes (biased toward pink/blue aurora margins)
+    for i in range(18):
+        if i < 12:
+            x = rng.choice([rng.uniform(14, 145), rng.uniform(825, 956)])
+            alpha = round(rng.uniform(0.60, 0.92), 2)
+        else:
+            x = rng.uniform(180, 790)
+            alpha = round(rng.uniform(0.30, 0.50), 2)
+
+        r = round(rng.uniform(4.4, 8.2), 1)
+        dur = round(rng.uniform(6.2, 9.6), 2)
         delay = round(-rng.uniform(0.0, dur), 2)
         sway_dur = round(dur * 0.62, 2)
         arms = make_crystal_arms(r)
         elems.append(
-            f'<g transform="translate({x:.1f}, {y_min - 16:.1f})">'
-            f'<g style="animation: fall_{seed} {dur}s linear {delay}s infinite;">'
+            f'<g transform="translate({x:.1f}, -18)">'
+            f'<g style="animation: fall {dur}s linear {delay}s infinite;">'
             f'<g style="animation: sway {sway_dur}s ease-in-out {delay}s infinite alternate;" opacity="{alpha}" stroke="#ffffff" stroke-width="{max(1.0, r*0.2):.2f}" stroke-linecap="round">'
             f'<g style="animation: spin {dur*1.7:.2f}s linear infinite;">{arms}</g>'
             f'</g></g></g>'
         )
-    for _ in range(n_dots):
-        x = rng.uniform(x_min + 6, x_max - 6)
-        r = round(rng.uniform(1.4, 3.3), 1)
-        alpha = round(rng.uniform(0.35, 0.85), 2)
-        dur = round(rng.uniform(4.4, 8.4), 2)
+
+    # Soft airy snow dots
+    for _ in range(42):
+        x = rng.uniform(10, W - 10)
+        r = round(rng.uniform(1.4, 3.6), 1)
+        alpha = round(rng.uniform(0.45, 0.88) if (x < 160 or x > 810) else rng.uniform(0.28, 0.50), 2)
+        dur = round(rng.uniform(4.6, 9.0), 2)
         delay = round(-rng.uniform(0.0, dur), 2)
         sway_dur = round(dur * 0.65, 2)
         elems.append(
-            f'<g transform="translate({x:.1f}, {y_min - 10:.1f})">'
-            f'<g style="animation: fall_{seed} {dur}s linear {delay}s infinite;">'
+            f'<g transform="translate({x:.1f}, -10)">'
+            f'<g style="animation: fall {dur}s linear {delay}s infinite;">'
             f'<circle cx="0" cy="0" r="{r}" fill="#ffffff" opacity="{alpha}" style="animation: sway {sway_dur}s ease-in-out {delay}s infinite alternate;"/>'
             f'</g></g>'
         )
-    css = f"""
-      @keyframes fall_{seed} {{
-        0%   {{ transform: translateY(0px); opacity: 0; }}
-        10%  {{ opacity: 1; }}
-        88%  {{ opacity: 1; }}
-        100% {{ transform: translateY({span_y:.0f}px); opacity: 0; }}
-      }}
-    """
+
     return css, "\n    ".join(elems)
 
 
 def build_tech_chips():
     chips = []
-    start_x, start_y = 116, 206
+    start_x, start_y = 116, 200
     row_gap, chip_h, chip_gap = 9, 30, 8
 
     def est_width(label: str) -> float:
@@ -233,8 +238,9 @@ def build_tech_chips():
     return "\n    ".join(chips)
 
 
-def render_slice_svg(contribs: int, repos: int, spark_points, vx, vy, vw, vh, snow_enabled: bool, label: str) -> str:
-    line_path, area_path = smooth_sparkline_paths(spark_points, 718, 198, 126, 40)
+def render_card_svg(contribs: int, repos: int, spark_points, snow_enabled: bool) -> str:
+    line_path, area_path = smooth_sparkline_paths(spark_points, 718, 192, 126, 40)
+    snow_css, snow_elems = build_snowflakes_svg(snow_enabled)
     tech_chips = build_tech_chips()
     contribs_str = f"{contribs:,}"
     repos_label = f"{repos} repo" if repos == 1 else f"{repos} repos"
@@ -242,41 +248,7 @@ def render_slice_svg(contribs: int, repos: int, spark_points, vx, vy, vw, vh, sn
     if contribs < 1000:
         label_x -= 4
 
-    snow_css = ""
-    snow_elems = ""
-    if snow_enabled:
-        base_css = """
-      @keyframes sway {
-        0%   { transform: translateX(-7px); }
-        100% { transform: translateX(7px); }
-      }
-      @keyframes spin {
-        0%   { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-      }
-        """
-        # Tailored snow inside this slice (avoids harsh mid-flake cuts on button seams!)
-        if vy == 0 and vw >= 500:  # top-left hero slice
-            c1, e1 = build_region_snow(10, 145, 0, SPLIT_Y, 4, 10, 101)
-            c2, e2 = build_region_snow(175, 585, 0, SPLIT_Y, 2, 7, 102)
-            snow_css = base_css + c1 + c2
-            snow_elems = e1 + "\n    " + e2
-        elif vy == 0 and vx >= 800:  # top-right email slice (snow along right aurora edge)
-            c1, e1 = build_region_snow(895, 960, 0, SPLIT_Y, 3, 9, 103)
-            snow_css = base_css + c1
-            snow_elems = e1
-        elif vy == 0:  # portfolio/linkedin button slices (keep crisp & clean, subtle tiny dots only)
-            c1, e1 = build_region_snow(vx + 6, vx + vw - 6, 0, SPLIT_Y, 0, 2, 200 + vx)
-            snow_css = base_css + c1
-            snow_elems = e1
-        elif vy > 0:  # full-width bottom slice
-            c1, e1 = build_region_snow(10, 145, SPLIT_Y, H, 5, 11, 301)
-            c2, e2 = build_region_snow(825, 960, SPLIT_Y, H, 5, 11, 302)
-            c3, e3 = build_region_snow(175, 795, SPLIT_Y, H, 2, 8, 303)
-            snow_css = base_css + c1 + c2 + c3
-            snow_elems = e1 + "\n    " + e2 + "\n    " + e3
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx} {vy} {vw} {vh}" width="{vw}" height="{vh}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{label}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Seanix — Computer Engineering ({contribs_str} contributions, {repos_label})">
   <defs>
     <clipPath id="outerClip">
       <rect x="0" y="0" width="{W}" height="{H}" rx="18" ry="18"/>
@@ -323,11 +295,11 @@ def render_slice_svg(contribs: int, repos: int, spark_points, vx, vy, vw, vh, sn
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.52"/>
     </linearGradient>
 
-    <!-- Personal brand pink -> violet -> sky-blue gradients -->
+    <!-- Personal brand pink -> lavender -> sky-blue gradients -->
     <linearGradient id="sxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f58ac6"/>
-      <stop offset="50%" stop-color="#b29ef5"/>
-      <stop offset="100%" stop-color="#70c8fa"/>
+      <stop offset="0%" stop-color="#f38dc3"/>
+      <stop offset="50%" stop-color="#b4a0f2"/>
+      <stop offset="100%" stop-color="#76c8f7"/>
     </linearGradient>
     <linearGradient id="statGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#f472b6"/>
@@ -347,11 +319,8 @@ def render_slice_svg(contribs: int, repos: int, spark_points, vx, vy, vw, vh, sn
       <stop offset="0%" stop-color="#dbeafe"/>
       <stop offset="100%" stop-color="#fce7f3"/>
     </linearGradient>
-    <linearGradient id="btnPort" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fff1f7"/>
-      <stop offset="100%" stop-color="#e8f3ff"/>
-    </linearGradient>
 
+    <!-- Soft ambient glass shadows -->
     <filter id="cardShadow" x="-8%" y="-10%" width="116%" height="130%">
       <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#8b9fd9" flood-opacity="0.18"/>
       <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#f4a8d0" flood-opacity="0.12"/>
@@ -379,76 +348,99 @@ def render_slice_svg(contribs: int, repos: int, spark_points, vx, vy, vw, vh, sn
 
     <!-- Main Frosted Glass Card -->
     <g filter="url(#cardShadow)">
-      <rect x="70" y="38" width="830" height="260" rx="22" fill="url(#mainGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.6"/>
+      <rect x="70" y="34" width="830" height="258" rx="22" fill="url(#mainGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.6"/>
     </g>
-    <rect x="71.5" y="39.5" width="827" height="257" rx="20.5" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9"/>
+    <rect x="71.5" y="35.5" width="827" height="255" rx="20.5" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9"/>
 
-    <!-- SX Brand Monogram Squircle (user's hexagonal interlocking SX logo) -->
+    <!-- Glossy Frosted Squircle with Exact Hexagonal Interlocking SX Logo -->
     <g filter="url(#softShadow)">
-      <rect x="100" y="68" width="70" height="70" rx="18" fill="rgba(255,255,255,0.92)" stroke="rgba(255,255,255,1)" stroke-width="1.5"/>
+      <rect x="100" y="64" width="72" height="72" rx="19" fill="rgba(255,255,255,0.92)" stroke="rgba(255,255,255,1)" stroke-width="1.6"/>
     </g>
-    <g transform="translate(88, 60) scale(0.94)" fill="none" stroke="url(#sxGrad)" stroke-width="5.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6">
+    <ellipse cx="156" cy="79" rx="6" ry="4" fill="#ffffff" opacity="0.88"/>
+    <g transform="translate(88.5, 53.5) scale(1.36)" fill="none" stroke="url(#sxGrad)" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6">
       <!-- Left hexagonal S ribbon -->
-      <path d="M48.5 28 L38.5 21.5 L25.5 29.5 L25.5 39.5 L52.5 55.5 L52.5 62.5 L38.5 70.5 L25.5 62.5 L25.5 52.5"/>
+      <path d="M35.2 29.0 L35.2 23.8 L26.2 18.2 L17.2 23.8 L17.2 30.2 L35.5 41.2 L35.5 46.2 L26.2 51.8 L17.2 46.2 L17.2 39.2"/>
       <!-- Right interlocking X diagonal & lower wing -->
-      <path d="M50.5 31.5 L50.5 39.5 L74.5 54 L74.5 69 L60.5 60.5"/>
+      <path d="M35.2 29.0 L51.8 39.2 L51.8 50.8 L42.2 45.0"/>
       <!-- Right upper X chevron arm -->
-      <path d="M60.5 32 L74.5 23 L74.5 39 L61.5 46.5"/>
+      <path d="M42.6 25.0 L51.8 19.2 L51.8 30.2 L41.2 36.8"/>
     </g>
 
     <!-- Name, Handle & Subtitle -->
-    <text x="190" y="101" font-size="33" font-weight="800" fill="#0f172a" letter-spacing="-0.8">Seanix</text>
-    <text x="299" y="100" font-size="18.5" font-weight="500" fill="#64748b">@SeanixReal</text>
-    <text x="190" y="127" font-size="14.5" font-weight="500" fill="#475569">Computer Engineering</text>
-
-    <!-- Top-right CLICKABLE link pills (each inside its own seamless slice!) -->
-    <g filter="url(#softShadow)">
-      <!-- Portfolio (x: 612..702 inside slice 606..706) -->
-      <rect x="612" y="83" width="90" height="32" rx="16" fill="url(#btnPort)" stroke="rgba(255,255,255,0.95)" stroke-width="1.2"/>
-      <rect x="625" y="94" width="13" height="10" rx="2.2" fill="none" stroke="#8b5cf6" stroke-width="1.5"/>
-      <path d="M628.5 94 V92.5 C628.5 91.5 629.5 90.8 631.5 90.8 C633.5 90.8 634.5 91.5 634.5 92.5 V94" fill="none" stroke="#8b5cf6" stroke-width="1.4"/>
-      <text x="644" y="103.5" font-size="12.5" font-weight="600" fill="#1e293b">Portfolio</text>
-
-      <!-- LinkedIn (x: 710..798 inside slice 706..802) -->
-      <rect x="710" y="83" width="88" height="32" rx="16" fill="rgba(240,249,255,0.92)" stroke="rgba(255,255,255,0.95)" stroke-width="1.2"/>
-      <rect x="723" y="92.5" width="13" height="13" rx="2.6" fill="#0284c7"/>
-      <text x="725.4" y="102.6" font-size="9.5" font-weight="800" fill="#ffffff">in</text>
-      <text x="742" y="103.5" font-size="12.5" font-weight="600" fill="#1e293b">LinkedIn</text>
-
-      <!-- Email (x: 806..876 inside slice 802..970) -->
-      <rect x="806" y="83" width="70" height="32" rx="16" fill="rgba(253,242,248,0.92)" stroke="rgba(255,255,255,0.95)" stroke-width="1.2"/>
-      <rect x="819" y="94" width="13" height="10" rx="2" fill="none" stroke="#db2777" stroke-width="1.5"/>
-      <path d="M819.8 95 L825.5 99.6 L831.2 95" fill="none" stroke="#db2777" stroke-width="1.4" stroke-linejoin="round"/>
-      <text x="838" y="103.5" font-size="12.5" font-weight="600" fill="#1e293b">Email</text>
-    </g>
+    <text x="192" y="99" font-size="34" font-weight="800" fill="#0f172a" letter-spacing="-0.8">Seanix</text>
+    <text x="304" y="98" font-size="18.5" font-weight="500" fill="#64748b">@SeanixReal</text>
+    <text x="192" y="125" font-size="14.5" font-weight="500" fill="#475569">Computer Engineering</text>
 
     <!-- Left Inner Panel: TECH STACK -->
     <g filter="url(#softShadow)">
-      <rect x="100" y="168" width="388" height="114" rx="16" fill="url(#subGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.2"/>
+      <rect x="100" y="162" width="388" height="114" rx="16" fill="url(#subGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.2"/>
     </g>
-    <text x="118" y="191" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.9">TECH STACK</text>
+    <text x="118" y="185" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.9">TECH STACK</text>
     {tech_chips}
 
     <!-- Right Inner Panel: LIVE SNAPSHOT -->
     <g filter="url(#softShadow)">
-      <rect x="506" y="168" width="370" height="114" rx="16" fill="url(#subGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.2"/>
+      <rect x="506" y="162" width="370" height="114" rx="16" fill="url(#subGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.2"/>
     </g>
-    <text x="524" y="191" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.9">SNAPSHOT</text>
+    <text x="524" y="185" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.9">SNAPSHOT</text>
 
-    <text x="524" y="232" font-size="31" font-weight="800" fill="url(#statGrad)" letter-spacing="-0.8">{contribs_str}</text>
-    <text x="{label_x:.1f}" y="219" font-size="12" font-weight="500" fill="#64748b">contributions</text>
-    <text x="{label_x:.1f}" y="234" font-size="12" font-weight="600" fill="#475569">{repos_label}</text>
+    <!-- Dynamic Live Stats -->
+    <text x="524" y="226" font-size="31" font-weight="800" fill="url(#statGrad)" letter-spacing="-0.8">{contribs_str}</text>
+    <text x="{label_x:.1f}" y="213" font-size="12" font-weight="500" fill="#64748b">contributions</text>
+    <text x="{label_x:.1f}" y="228" font-size="12" font-weight="600" fill="#475569">{repos_label}</text>
 
+    <!-- Dynamic 12-month Sparkline Curve -->
     <path d="{area_path}" fill="url(#waveFill)"/>
     <path d="{line_path}" fill="none" stroke="url(#waveStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <text x="524" y="264" font-size="12" font-weight="500" fill="#64748b">Chess · Running · Games</text>
-    <rect x="720" y="246" width="136" height="24" rx="12" fill="url(#openPill)" stroke="rgba(255,255,255,0.92)" stroke-width="1"/>
-    <text x="788" y="262" text-anchor="middle" font-size="11" font-weight="600" fill="#3b528c">Open to internships</text>
+    <!-- Bottom row: Interests + Status Pill -->
+    <text x="524" y="258" font-size="12" font-weight="500" fill="#64748b">Chess · Running · Games</text>
+    <rect x="720" y="240" width="136" height="24" rx="12" fill="url(#openPill)" stroke="rgba(255,255,255,0.92)" stroke-width="1"/>
+    <text x="788" y="256" text-anchor="middle" font-size="11" font-weight="600" fill="#3b528c">Open to internships</text>
 
     <!-- Dynamic Flowing Snowflakes -->
     {snow_elems}
   </g>
+</svg>
+'''
+
+
+def render_pill_svg(label: str, kind: str) -> str:
+    if kind == "portfolio":
+        w = 104
+        c1, c2 = "#fff1f7", "#e8f3ff"
+        icon = (
+            '<rect x="14" y="12.2" width="13" height="10" rx="2.2" fill="none" stroke="#8b5cf6" stroke-width="1.5"/>'
+            '<path d="M17.5 12.2 V10.6 C17.5 9.6 18.5 8.9 20.5 8.9 C22.5 8.9 23.5 9.6 23.5 10.6 V12.2" fill="none" stroke="#8b5cf6" stroke-width="1.4"/>'
+        )
+        tx = 34
+    elif kind == "linkedin":
+        w = 102
+        c1, c2 = "#eef7ff", "#f6faff"
+        icon = (
+            '<rect x="14" y="10.5" width="13.5" height="13.5" rx="2.8" fill="#0284c7"/>'
+            '<text x="16.5" y="20.8" font-size="9.5" font-weight="800" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif">in</text>'
+        )
+        tx = 34.5
+    else:
+        w = 84
+        c1, c2 = "#fdf2f8", "#f7f3ff"
+        icon = (
+            '<rect x="14" y="12" width="13.5" height="10" rx="2" fill="none" stroke="#db2777" stroke-width="1.5"/>'
+            '<path d="M14.8 13 L20.75 17.6 L26.7 13" fill="none" stroke="#db2777" stroke-width="1.4" stroke-linejoin="round"/>'
+        )
+        tx = 34
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 34" width="{w}" height="34" role="img" aria-label="{label}">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{c1}"/>
+      <stop offset="100%" stop-color="{c2}"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.8" y="0.8" width="{w - 1.6:.1f}" height="32.4" rx="16.2" fill="url(#bg)" stroke="#e2e8f0" stroke-width="1"/>
+  {icon}
+  <text x="{tx}" y="21.5" font-size="12.8" font-weight="600" fill="#1e293b" font-family="Inter, Segoe UI, -apple-system, Helvetica, Arial, sans-serif">{label}</text>
 </svg>
 '''
 
@@ -462,7 +454,7 @@ def main():
     if args.demo or not token:
         if not args.demo and not token:
             print("No GITHUB_TOKEN found; falling back to demo stats.")
-        contribs = 2022
+        contribs = 2024
         repos = 34
         spark = [26, 38, 30, 28, 35, 52, 46, 38, 44, 58, 49, 64]
     else:
@@ -472,18 +464,18 @@ def main():
     snow_on = should_snow()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Top row clickable slices
-    for fname, x0, x1, label in TOP_SLICES:
-        svg = render_slice_svg(contribs, repos, spark, x0, 0, x1 - x0, SPLIT_Y, snow_on, label)
-        out = OUT_DIR / fname
-        out.write_text(svg, encoding="utf-8")
-        print(f"Wrote {out} ({out.stat().st_size // 1024} KB)")
+    card_path = OUT_DIR / CARD_FILENAME
+    card_path.write_text(render_card_svg(contribs, repos, spark, snow_on), encoding="utf-8")
+    print(f"Wrote {card_path} ({card_path.stat().st_size // 1024} KB, snow={'ON' if snow_on else 'OFF'})")
 
-    # Bottom full-width slice
-    bottom_svg = render_slice_svg(contribs, repos, spark, 0, SPLIT_Y, W, H - SPLIT_Y, snow_on, "Tech stack and GitHub stats")
-    bottom_out = OUT_DIR / "aurora-bottom.svg"
-    bottom_out.write_text(bottom_svg, encoding="utf-8")
-    print(f"Wrote {bottom_out} ({bottom_out.stat().st_size // 1024} KB, snow={'ON' if snow_on else 'OFF'})")
+    for fname, label, kind in [
+        ("btn-portfolio.svg", "Portfolio", "portfolio"),
+        ("btn-linkedin.svg", "LinkedIn", "linkedin"),
+        ("btn-email.svg", "Email", "email"),
+    ]:
+        p = OUT_DIR / fname
+        p.write_text(render_pill_svg(label, kind), encoding="utf-8")
+        print(f"Wrote {p}")
 
 
 if __name__ == "__main__":

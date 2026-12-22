@@ -1,6 +1,17 @@
-<a><img align="left" src="./assets/aurora-top-left.svg" width="62.47%" alt="Seanix — Computer Engineering" /></a><a href="https://seanixreal.github.io/"><img align="left" src="./assets/aurora-btn-portfolio.svg" width="10.31%" alt="Portfolio" /></a><a href="https://www.linkedin.com/in/seandelier/"><img align="left" src="./assets/aurora-btn-linkedin.svg" width="9.90%" alt="LinkedIn" /></a><a href="mailto:seanix.apply@gmail.com"><img align="left" src="./assets/aurora-btn-email.svg" width="17.32%" alt="Email" /></a><a><img align="left" src="./assets/aurora-bottom.svg" width="100%" alt="Tech stack and live GitHub snapshot" /></a><br clear="left" />
+<div align="center">
+  <!-- Single seamless Aurora Frost Glass card (zero cuts, zero seams, live stats via GitHub Actions) -->
+  <!-- Wrapping in # avoids GitHub auto-linking the image to /blob/main/... -->
+  <a href="#user-content-top"><img src="./assets/aurora-frost-v3.svg" alt="Seanix — Computer Engineering" width="100%" /></a>
 
-<p align="center">
-  <br />
-  <img src="https://komarev.com/ghpvc/?username=seanixreal&label=profile%20views&color=93a5ff&style=flat-square" alt="Profile views" />
-</p>
+  <p align="center">
+    <a href="https://seanixreal.github.io/"><img src="./assets/btn-portfolio.svg" alt="Portfolio" height="34" /></a>
+    &nbsp;
+    <a href="https://www.linkedin.com/in/seandelier/"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" height="34" /></a>
+    &nbsp;
+    <a href="mailto:seanix.apply@gmail.com"><img src="./assets/btn-email.svg" alt="Email" height="34" /></a>
+  </p>
+
+  <p align="center">
+    <img src="https://komarev.com/ghpvc/?username=seanixreal&label=profile%20views&color=93a5ff&style=flat-square" alt="Profile views" />
+  </p>
+</div>

@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 326" width="970" height="326" role="img" aria-label="Seanix — Computer Engineering (2,024 contributions, 34 repos)">
+  <defs>
+    <clipPath id="outerClip">
+      <rect x="0" y="0" width="970" height="326" rx="18" ry="18"/>
+    </clipPath>
+
+    <!-- Dreamy pastel pink & sky-blue aurora mesh -->
+    <linearGradient id="baseBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd1e6"/>
+      <stop offset="35%" stop-color="#f5f3ff"/>
+      <stop offset="68%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#c4e4ff"/>
+    </linearGradient>
+    <radialGradient id="blobPink" cx="8%" cy="18%" r="44%">
+      <stop offset="0%" stop-color="#ff9ece" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#fbcfe8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fbcfe8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobSky" cx="92%" cy="22%" r="44%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobBlueBL" cx="10%" cy="94%" r="36%">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobLavBR" cx="88%" cy="90%" r="36%">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobPearl" cx="50%" cy="22%" r="38%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Frosted glass surfaces -->
+    <linearGradient id="mainGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.74"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#f8fbff" stop-opacity="0.66"/>
+    </linearGradient>
+    <linearGradient id="subGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.52"/>
+    </linearGradient>
+
+    <!-- Personal brand pink -> lavender -> sky-blue gradients -->
+    <linearGradient id="sxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f38dc3"/>
+      <stop offset="50%" stop-color="#b4a0f2"/>
+      <stop offset="100%" stop-color="#76c8f7"/>
+    </linearGradient>
+    <linearGradient id="statGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="52%" stop-color="#93a5ff"/>
+      <stop offset="100%" stop-color="#5cc2ff"/>
+    </linearGradient>
+    <linearGradient id="waveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="52%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="waveFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="openPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#fce7f3"/>
+    </linearGradient>
+
+    <!-- Soft ambient glass shadows -->
+    <filter id="cardShadow" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#8b9fd9" flood-opacity="0.18"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#f4a8d0" flood-opacity="0.12"/>
+    </filter>
+    <filter id="softShadow" x="-8%" y="-12%" width="116%" height="136%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#94a3b8" flood-opacity="0.12"/>
+    </filter>
+
+    <style>
+      text {
+        font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+      }
+      
+      @keyframes fall {
+        0%   { transform: translateY(0px); opacity: 0; }
+        8%   { opacity: 1; }
+        90%  { opacity: 1; }
+        100% { transform: translateY(366px); opacity: 0; }
+      }
+      @keyframes sway {
+        0%   { transform: translateX(-9px); }
+        100% { transform: translateX(9px); }
+      }
+      @keyframes spin {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    
+    </style>
+  </defs>
+
+  <g clip-path="url(#outerClip)">
+    <!-- Aurora Mesh Backdrop -->
+    <rect x="0" y="0" width="970" height="326" fill="url(#baseBg)"/>
+    <rect x="0" y="0" width="970" height="326" fill="url(#blobPink)"/>
+    <rect x="0" y="0" width="970" height="326" fill="url(#blobSky)"/>
+    <rect x="0" y="0" width="970" height="326" fill="url(#blobBlueBL)"/>
+    <rect x="0" y="0" width="970" height="326" fill="url(#blobLavBR)"/>
+    <rect x="0" y="0" width="970" height="326" fill="url(#blobPearl)"/>
+
+    <!-- Main Frosted Glass Card -->
+    <g filter="url(#cardShadow)">
+      <rect x="70" y="34" width="830" height="258" rx="22" fill="url(#mainGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.6"/>
+    </g>
+    <rect x="71.5" y="35.5" width="827" height="255" rx="20.5" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9"/>
+
+    <!-- Glossy Frosted Squircle with Exact Hexagonal Interlocking SX Logo -->
+    <g filter="url(#softShadow)">
+      <rect x="100" y="64" width="72" height="72" rx="19" fill="rgba(255,255,255,0.92)" stroke="rgba(255,255,255,1)" stroke-width="1.6"/>
+    </g>
+    <ellipse cx="156" cy="79" rx="6" ry="4" fill="#ffffff" opacity="0.88"/>
+    <g transform="translate(88.5, 53.5) scale(1.36)" fill="none" stroke="url(#sxGrad)" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6">
+      <!-- Left hexagonal S ribbon -->
+      <path d="M35.2 29.0 L35.2 23.8 L26.2 18.2 L17.2 23.8 L17.2 30.2 L35.5 41.2 L35.5 46.2 L26.2 51.8 L17.2 46.2 L17.2 39.2"/>
+      <!-- Right interlocking X diagonal & lower wing -->
+      <path d="M35.2 29.0 L51.8 39.2 L51.8 50.8 L42.2 45.0"/>
+      <!-- Right upper X chevron arm -->
+      <path d="M42.6 25.0 L51.8 19.2 L51.8 30.2 L41.2 36.8"/>
+    </g>
+
+    <!-- Name, Handle & Subtitle -->
+    <text x="192" y="99" font-size="34" font-weight="800" fill="#0f172a" letter-spacing="-0.8">Seanix</text>
+    <text x="304" y="98" font-size="18.5" font-weight="500" fill="#64748b">@SeanixReal</text>
+    <text x="192" y="125" font-size="14.5" font-weight="500" fill="#475569">Computer Engineering</text>
+
+    <!-- Left Inner Panel: TECH STACK -->
+    <g filter="url(#softShadow)">
+      <rect x="100" y="162" width="388" height="114" rx="16" fill="url(#subGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.2"/>
+    </g>
+    <text x="118" y="185" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.9">TECH STACK</text>
+    <g><rect x="116.0" y="200.0" width="103.0" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="129.0" cy="215.0" r="4.2" fill="#3178c6"/><text x="139.0" y="219.5" font-size="12.5" font-weight="600" fill="#1e293b">TypeScript</text></g>
+    <g><rect x="227.0" y="200.0" width="68.5" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="240.0" cy="215.0" r="4.2" fill="#38bdf8"/><text x="250.0" y="219.5" font-size="12.5" font-weight="600" fill="#1e293b">React</text></g>
+    <g><rect x="303.5" y="200.0" width="82.3" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="316.5" cy="215.0" r="4.2" fill="#0f172a"/><text x="326.5" y="219.5" font-size="12.5" font-weight="600" fill="#1e293b">Next.js</text></g>
+    <g><rect x="393.8" y="200.0" width="68.5" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="406.8" cy="215.0" r="4.2" fill="#9333ea"/><text x="416.8" y="219.5" font-size="12.5" font-weight="600" fill="#1e293b">Astro</text></g>
+    <g><rect x="116.0" y="239.0" width="50.0" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="129.0" cy="254.0" r="4.2" fill="#7c3aed"/><text x="139.0" y="258.5" font-size="12.5" font-weight="600" fill="#1e293b">C#</text></g>
+    <g><rect x="174.0" y="239.0" width="50.0" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="187.0" cy="254.0" r="4.2" fill="#64748b"/><text x="197.0" y="258.5" font-size="12.5" font-weight="600" fill="#1e293b">C</text></g>
+    <g><rect x="232.0" y="239.0" width="75.4" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="245.0" cy="254.0" r="4.2" fill="#2563eb"/><text x="255.0" y="258.5" font-size="12.5" font-weight="600" fill="#1e293b">Python</text></g>
+    <g><rect x="315.4" y="239.0" width="54.7" height="30" rx="9.5" fill="rgba(255,255,255,0.88)" stroke="rgba(218,226,238,0.88)" stroke-width="1"/><circle cx="328.4" cy="254.0" r="4.2" fill="#f59e0b"/><text x="338.4" y="258.5" font-size="12.5" font-weight="600" fill="#1e293b">SQL</text></g>
+
+    <!-- Right Inner Panel: LIVE SNAPSHOT -->
+    <g filter="url(#softShadow)">
+      <rect x="506" y="162" width="370" height="114" rx="16" fill="url(#subGlass)" stroke="rgba(255,255,255,0.92)" stroke-width="1.2"/>
+    </g>
+    <text x="524" y="185" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.9">SNAPSHOT</text>
+
+    <!-- Dynamic Live Stats -->
+    <text x="524" y="226" font-size="31" font-weight="800" fill="url(#statGrad)" letter-spacing="-0.8">2,024</text>
+    <text x="625.0" y="213" font-size="12" font-weight="500" fill="#64748b">contributions</text>
+    <text x="625.0" y="228" font-size="12" font-weight="600" fill="#475569">34 repos</text>
+
+    <!-- Dynamic 12-month Sparkline Curve -->
+    <path d="M 718.0 226.4 C 719.9 224.9, 725.6 217.8, 729.5 217.3 C 733.3 216.8, 737.1 222.1, 740.9 223.4 C 744.7 224.6, 748.5 225.5, 752.4 224.9 C 756.2 224.3, 760.0 222.6, 763.8 219.6 C 767.6 216.5, 771.5 208.1, 775.3 206.7 C 779.1 205.3, 782.9 209.5, 786.7 211.2 C 790.5 213.0, 794.4 217.1, 798.2 217.3 C 802.0 217.6, 805.8 215.3, 809.6 212.8 C 813.5 210.2, 817.3 202.8, 821.1 202.1 C 824.9 201.5, 828.7 209.7, 832.5 209.0 C 836.4 208.2, 842.1 199.5, 844.0 197.6 L 844.0 232.0 L 718.0 232.0 Z" fill="url(#waveFill)"/>
+    <path d="M 718.0 226.4 C 719.9 224.9, 725.6 217.8, 729.5 217.3 C 733.3 216.8, 737.1 222.1, 740.9 223.4 C 744.7 224.6, 748.5 225.5, 752.4 224.9 C 756.2 224.3, 760.0 222.6, 763.8 219.6 C 767.6 216.5, 771.5 208.1, 775.3 206.7 C 779.1 205.3, 782.9 209.5, 786.7 211.2 C 790.5 213.0, 794.4 217.1, 798.2 217.3 C 802.0 217.6, 805.8 215.3, 809.6 212.8 C 813.5 210.2, 817.3 202.8, 821.1 202.1 C 824.9 201.5, 828.7 209.7, 832.5 209.0 C 836.4 208.2, 842.1 199.5, 844.0 197.6" fill="none" stroke="url(#waveStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Bottom row: Interests + Status Pill -->
+    <text x="524" y="258" font-size="12" font-weight="500" fill="#64748b">Chess · Running · Games</text>
+    <rect x="720" y="240" width="136" height="24" rx="12" fill="url(#openPill)" stroke="rgba(255,255,255,0.92)" stroke-width="1"/>
+    <text x="788" y="256" text-anchor="middle" font-size="11" font-weight="600" fill="#3b528c">Open to internships</text>
+
+    <!-- Dynamic Flowing Snowflakes -->
+    <g transform="translate(78.7, -18)"><g style="animation: fall 8.39s linear -0.8s infinite;"><g style="animation: sway 5.2s ease-in-out -0.8s infinite alternate;" opacity="0.75" stroke="#ffffff" stroke-width="1.30" stroke-linecap="round"><g style="animation: spin 14.26s linear infinite;"><line x1="-6.5" y1="-0.0" x2="6.5" y2="0.0"/><line x1="-3.8" y1="-0.0" x2="-2.5" y2="-1.4"/><line x1="-3.8" y1="-0.0" x2="-2.5" y2="1.4"/><line x1="3.8" y1="0.0" x2="2.5" y2="1.4"/><line x1="3.8" y1="0.0" x2="2.5" y2="-1.4"/><line x1="-3.3" y1="-5.6" x2="3.3" y2="5.6"/><line x1="-1.9" y1="-3.3" x2="0.0" y2="-2.9"/><line x1="-1.9" y1="-3.3" x2="-2.5" y2="-1.4"/><line x1="1.9" y1="3.3" x2="-0.0" y2="2.9"/><line x1="1.9" y1="3.3" x2="2.5" y2="1.4"/><line x1="3.2" y1="-5.6" x2="-3.2" y2="5.6"/><line x1="1.9" y1="-3.3" x2="2.5" y2="-1.4"/><line x1="1.9" y1="-3.3" x2="-0.0" y2="-2.9"/><line x1="-1.9" y1="3.3" x2="-2.5" y2="1.4"/><line x1="-1.9" y1="3.3" x2="0.0" y2="2.9"/></g></g></g></g>
+    <g transform="translate(100.8, -18)"><g style="animation: fall 6.52s linear -0.3s infinite;"><g style="animation: sway 4.04s ease-in-out -0.3s infinite alternate;" opacity="0.81" stroke="#ffffff" stroke-width="1.06" stroke-linecap="round"><g style="animation: spin 11.08s linear infinite;"><line x1="-5.3" y1="-0.0" x2="5.3" y2="0.0"/><line x1="-3.1" y1="-0.0" x2="-2.0" y2="-1.2"/><line x1="-3.1" y1="-0.0" x2="-2.0" y2="1.2"/><line x1="3.1" y1="0.0" x2="2.0" y2="1.2"/><line x1="3.1" y1="0.0" x2="2.0" y2="-1.2"/><line x1="-2.7" y1="-4.6" x2="2.7" y2="4.6"/><line x1="-1.5" y1="-2.7" x2="0.0" y2="-2.3"/><line x1="-1.5" y1="-2.7" x2="-2.0" y2="-1.1"/><line x1="1.5" y1="2.7" x2="-0.0" y2="2.3"/><line x1="1.5" y1="2.7" x2="2.0" y2="1.1"/><line x1="2.6" y1="-4.6" x2="-2.6" y2="4.6"/><line x1="1.5" y1="-2.7" x2="2.0" y2="-1.1"/><line x1="1.5" y1="-2.7" x2="-0.0" y2="-2.3"/><line x1="-1.5" y1="2.7" x2="-2.0" y2="1.1"/><line x1="-1.5" y1="2.7" x2="0.0" y2="2.3"/></g></g></g></g>
+    <g transform="translate(119.1, -18)"><g style="animation: fall 8.98s linear -5.89s infinite;"><g style="animation: sway 5.57s ease-in-out -5.89s infinite alternate;" opacity="0.9" stroke="#ffffff" stroke-width="1.44" stroke-linecap="round"><g style="animation: spin 15.27s linear infinite;"><line x1="-7.2" y1="-0.0" x2="7.2" y2="0.0"/><line x1="-4.2" y1="-0.0" x2="-2.7" y2="-1.6"/><line x1="-4.2" y1="-0.0" x2="-2.7" y2="1.6"/><line x1="4.2" y1="0.0" x2="2.7" y2="1.6"/><line x1="4.2" y1="0.0" x2="2.7" y2="-1.6"/><line x1="-3.6" y1="-6.2" x2="3.6" y2="6.2"/><line x1="-2.1" y1="-3.6" x2="0.0" y2="-3.2"/><line x1="-2.1" y1="-3.6" x2="-2.8" y2="-1.6"/><line x1="2.1" y1="3.6" x2="-0.0" y2="3.2"/><line x1="2.1" y1="3.6" x2="2.8" y2="1.6"/><line x1="3.6" y1="-6.2" x2="-3.6" y2="6.2"/><line x1="2.1" y1="-3.6" x2="2.8" y2="-1.6"/><line x1="2.1" y1="-3.6" x2="-0.0" y2="-3.2"/><line x1="-2.1" y1="3.6" x2="-2.8" y2="1.6"/><line x1="-2.1" y1="3.6" x2="0.0" y2="3.2"/></g></g></g></g>
+    <g transform="translate(887.4, -18)"><g style="animation: fall 9.44s linear -8.42s infinite;"><g style="animation: sway 5.85s ease-in-out -8.42s infinite alternate;" opacity="0.87" stroke="#ffffff" stroke-width="1.08" stroke-linecap="round"><g style="animation: spin 16.05s linear infinite;"><line x1="-5.4" y1="-0.0" x2="5.4" y2="0.0"/><line x1="-3.1" y1="-0.0" x2="-2.0" y2="-1.2"/><line x1="-3.1" y1="-0.0" x2="-2.0" y2="1.2"/><line x1="3.1" y1="0.0" x2="2.0" y2="1.2"/><line x1="3.1" y1="0.0" x2="2.0" y2="-1.2"/><line x1="-2.7" y1="-4.7" x2="2.7" y2="4.7"/><line x1="-1.6" y1="-2.7" x2="0.0" y2="-2.4"/><line x1="-1.6" y1="-2.7" x2="-2.1" y2="-1.2"/><line x1="1.6" y1="2.7" x2="-0.0" y2="2.4"/><line x1="1.6" y1="2.7" x2="2.1" y2="1.2"/><line x1="2.7" y1="-4.7" x2="-2.7" y2="4.7"/><line x1="1.6" y1="-2.7" x2="2.1" y2="-1.2"/><line x1="1.6" y1="-2.7" x2="-0.0" y2="-2.4"/><line x1="-1.6" y1="2.7" x2="-2.1" y2="1.2"/><line x1="-1.6" y1="2.7" x2="0.0" y2="2.4"/></g></g></g></g>
+    <g transform="translate(23.6, -18)"><g style="animation: fall 6.57s linear -0.79s infinite;"><g style="animation: sway 4.07s ease-in-out -0.79s infinite alternate;" opacity="0.61" stroke="#ffffff" stroke-width="1.62" stroke-linecap="round"><g style="animation: spin 11.17s linear infinite;"><line x1="-8.1" y1="-0.0" x2="8.1" y2="0.0"/><line x1="-4.7" y1="-0.0" x2="-3.1" y2="-1.8"/><line x1="-4.7" y1="-0.0" x2="-3.1" y2="1.8"/><line x1="4.7" y1="0.0" x2="3.1" y2="1.8"/><line x1="4.7" y1="0.0" x2="3.1" y2="-1.8"/><line x1="-4.1" y1="-7.0" x2="4.1" y2="7.0"/><line x1="-2.3" y1="-4.1" x2="0.0" y2="-3.6"/><line x1="-2.3" y1="-4.1" x2="-3.1" y2="-1.8"/><line x1="2.3" y1="4.1" x2="-0.0" y2="3.6"/><line x1="2.3" y1="4.1" x2="3.1" y2="1.8"/><line x1="4.0" y1="-7.0" x2="-4.0" y2="7.0"/><line x1="2.3" y1="-4.1" x2="3.1" y2="-1.8"/><line x1="2.3" y1="-4.1" x2="-0.0" y2="-3.6"/><line x1="-2.3" y1="4.1" x2="-3.1" y2="1.8"/><line x1="-2.3" y1="4.1" x2="0.0" y2="3.6"/></g></g></g></g>
+    <g transform="translate(953.6, -18)"><g style="animation: fall 6.98s linear -6.68s infinite;"><g style="animation: sway 4.33s ease-in-out -6.68s infinite alternate;" opacity="0.74" stroke="#ffffff" stroke-width="1.54" stroke-linecap="round"><g style="animation: spin 11.87s linear infinite;"><line x1="-7.7" y1="-0.0" x2="7.7" y2="0.0"/><line x1="-4.5" y1="-0.0" x2="-2.9" y2="-1.7"/><line x1="-4.5" y1="-0.0" x2="-2.9" y2="1.7"/><line x1="4.5" y1="0.0" x2="2.9" y2="1.7"/><line x1="4.5" y1="0.0" x2="2.9" y2="-1.7"/><line x1="-3.9" y1="-6.7" x2="3.9" y2="6.7"/><line x1="-2.2" y1="-3.9" x2="0.0" y2="-3.4"/><line x1="-2.2" y1="-3.9" x2="-2.9" y2="-1.7"/><line x1="2.2" y1="3.9" x2="-0.0" y2="3.4"/><line x1="2.2" y1="3.9" x2="2.9" y2="1.7"/><line x1="3.8" y1="-6.7" x2="-3.8" y2="6.7"/><line x1="2.2" y1="-3.9" x2="2.9" y2="-1.7"/><line x1="2.2" y1="-3.9" x2="-0.0" y2="-3.4"/><line x1="-2.2" y1="3.9" x2="-2.9" y2="1.7"/><line x1="-2.2" y1="3.9" x2="0.0" y2="3.4"/></g></g></g></g>
+    <g transform="translate(40.3, -18)"><g style="animation: fall 6.37s linear -5.82s infinite;"><g style="animation: sway 3.95s ease-in-out -5.82s infinite alternate;" opacity="0.62" stroke="#ffffff" stroke-width="1.00" stroke-linecap="round"><g style="animation: spin 10.83s linear infinite;"><line x1="-5.0" y1="-0.0" x2="5.0" y2="0.0"/><line x1="-2.9" y1="-0.0" x2="-1.9" y2="-1.1"/><line x1="-2.9" y1="-0.0" x2="-1.9" y2="1.1"/><line x1="2.9" y1="0.0" x2="1.9" y2="1.1"/><line x1="2.9" y1="0.0" x2="1.9" y2="-1.1"/><line x1="-2.5" y1="-4.3" x2="2.5" y2="4.3"/><line x1="-1.5" y1="-2.5" x2="0.0" y2="-2.2"/><line x1="-1.5" y1="-2.5" x2="-1.9" y2="-1.1"/><line x1="1.5" y1="2.5" x2="-0.0" y2="2.2"/><line x1="1.5" y1="2.5" x2="1.9" y2="1.1"/><line x1="2.5" y1="-4.3" x2="-2.5" y2="4.3"/><line x1="1.4" y1="-2.5" x2="1.9" y2="-1.1"/><line x1="1.4" y1="-2.5" x2="-0.0" y2="-2.2"/><line x1="-1.4" y1="2.5" x2="-1.9" y2="1.1"/><line x1="-1.4" y1="2.5" x2="0.0" y2="2.2"/></g></g></g></g>
+    <g transform="translate(890.9, -18)"><g style="animation: fall 9.3s linear -9.18s infinite;"><g style="animation: sway 5.77s ease-in-out -9.18s infinite alternate;" opacity="0.66" stroke="#ffffff" stroke-width="1.24" stroke-linecap="round"><g style="animation: spin 15.81s linear infinite;"><line x1="-6.2" y1="-0.0" x2="6.2" y2="0.0"/><line x1="-3.6" y1="-0.0" x2="-2.4" y2="-1.4"/><line x1="-3.6" y1="-0.0" x2="-2.4" y2="1.4"/><line x1="3.6" y1="0.0" x2="2.4" y2="1.4"/><line x1="3.6" y1="0.0" x2="2.4" y2="-1.4"/><line x1="-3.1" y1="-5.4" x2="3.1" y2="5.4"/><line x1="-1.8" y1="-3.1" x2="0.0" y2="-2.7"/><line x1="-1.8" y1="-3.1" x2="-2.4" y2="-1.3"/><line x1="1.8" y1="3.1" x2="-0.0" y2="2.7"/><line x1="1.8" y1="3.1" x2="2.4" y2="1.3"/><line x1="3.1" y1="-5.4" x2="-3.1" y2="5.4"/><line x1="1.8" y1="-3.1" x2="2.4" y2="-1.3"/><line x1="1.8" y1="-3.1" x2="-0.0" y2="-2.7"/><line x1="-1.8" y1="3.1" x2="-2.4" y2="1.3"/><line x1="-1.8" y1="3.1" x2="0.0" y2="2.7"/></g></g></g></g>
+    <g transform="translate(92.5, -18)"><g style="animation: fall 9.44s linear -4.74s infinite;"><g style="animation: sway 5.85s ease-in-out -4.74s infinite alternate;" opacity="0.83" stroke="#ffffff" stroke-width="1.00" stroke-linecap="round"><g style="animation: spin 16.05s linear infinite;"><line x1="-4.6" y1="-0.0" x2="4.6" y2="0.0"/><line x1="-2.7" y1="-0.0" x2="-1.7" y2="-1.0"/><line x1="-2.7" y1="-0.0" x2="-1.7" y2="1.0"/><line x1="2.7" y1="0.0" x2="1.7" y2="1.0"/><line x1="2.7" y1="0.0" x2="1.7" y2="-1.0"/><line x1="-2.3" y1="-4.0" x2="2.3" y2="4.0"/><line x1="-1.3" y1="-2.3" x2="0.0" y2="-2.0"/><line x1="-1.3" y1="-2.3" x2="-1.8" y2="-1.0"/><line x1="1.3" y1="2.3" x2="-0.0" y2="2.0"/><line x1="1.3" y1="2.3" x2="1.8" y2="1.0"/><line x1="2.3" y1="-4.0" x2="-2.3" y2="4.0"/><line x1="1.3" y1="-2.3" x2="1.8" y2="-1.0"/><line x1="1.3" y1="-2.3" x2="-0.0" y2="-2.0"/><line x1="-1.3" y1="2.3" x2="-1.8" y2="1.0"/><line x1="-1.3" y1="2.3" x2="0.0" y2="2.0"/></g></g></g></g>
+    <g transform="translate(889.7, -18)"><g style="animation: fall 6.42s linear -3.83s infinite;"><g style="animation: sway 3.98s ease-in-out -3.83s infinite alternate;" opacity="0.75" stroke="#ffffff" stroke-width="1.48" stroke-linecap="round"><g style="animation: spin 10.91s linear infinite;"><line x1="-7.4" y1="-0.0" x2="7.4" y2="0.0"/><line x1="-4.3" y1="-0.0" x2="-2.8" y2="-1.6"/><line x1="-4.3" y1="-0.0" x2="-2.8" y2="1.6"/><line x1="4.3" y1="0.0" x2="2.8" y2="1.6"/><line x1="4.3" y1="0.0" x2="2.8" y2="-1.6"/><line x1="-3.7" y1="-6.4" x2="3.7" y2="6.4"/><line x1="-2.1" y1="-3.7" x2="0.0" y2="-3.3"/><line x1="-2.1" y1="-3.7" x2="-2.8" y2="-1.6"/><line x1="2.1" y1="3.7" x2="-0.0" y2="3.3"/><line x1="2.1" y1="3.7" x2="2.8" y2="1.6"/><line x1="3.7" y1="-6.4" x2="-3.7" y2="6.4"/><line x1="2.1" y1="-3.7" x2="2.8" y2="-1.6"/><line x1="2.1" y1="-3.7" x2="-0.0" y2="-3.3"/><line x1="-2.1" y1="3.7" x2="-2.8" y2="1.6"/><line x1="-2.1" y1="3.7" x2="0.0" y2="3.3"/></g></g></g></g>
+    <g transform="translate(64.8, -18)"><g style="animation: fall 7.49s linear -1.55s infinite;"><g style="animation: sway 4.64s ease-in-out -1.55s infinite alternate;" opacity="0.74" stroke="#ffffff" stroke-width="1.38" stroke-linecap="round"><g style="animation: spin 12.73s linear infinite;"><line x1="-6.9" y1="-0.0" x2="6.9" y2="0.0"/><line x1="-4.0" y1="-0.0" x2="-2.6" y2="-1.5"/><line x1="-4.0" y1="-0.0" x2="-2.6" y2="1.5"/><line x1="4.0" y1="0.0" x2="2.6" y2="1.5"/><line x1="4.0" y1="0.0" x2="2.6" y2="-1.5"/><line x1="-3.5" y1="-6.0" x2="3.5" y2="6.0"/><line x1="-2.0" y1="-3.5" x2="0.0" y2="-3.0"/><line x1="-2.0" y1="-3.5" x2="-2.6" y2="-1.5"/><line x1="2.0" y1="3.5" x2="-0.0" y2="3.0"/><line x1="2.0" y1="3.5" x2="2.6" y2="1.5"/><line x1="3.4" y1="-6.0" x2="-3.4" y2="6.0"/><line x1="2.0" y1="-3.5" x2="2.6" y2="-1.5"/><line x1="2.0" y1="-3.5" x2="-0.0" y2="-3.0"/><line x1="-2.0" y1="3.5" x2="-2.6" y2="1.5"/><line x1="-2.0" y1="3.5" x2="0.0" y2="3.0"/></g></g></g></g>
+    <g transform="translate(934.3, -18)"><g style="animation: fall 7.92s linear -6.43s infinite;"><g style="animation: sway 4.91s ease-in-out -6.43s infinite alternate;" opacity="0.64" stroke="#ffffff" stroke-width="1.38" stroke-linecap="round"><g style="animation: spin 13.46s linear infinite;"><line x1="-6.9" y1="-0.0" x2="6.9" y2="0.0"/><line x1="-4.0" y1="-0.0" x2="-2.6" y2="-1.5"/><line x1="-4.0" y1="-0.0" x2="-2.6" y2="1.5"/><line x1="4.0" y1="0.0" x2="2.6" y2="1.5"/><line x1="4.0" y1="0.0" x2="2.6" y2="-1.5"/><line x1="-3.5" y1="-6.0" x2="3.5" y2="6.0"/><line x1="-2.0" y1="-3.5" x2="0.0" y2="-3.0"/><line x1="-2.0" y1="-3.5" x2="-2.6" y2="-1.5"/><line x1="2.0" y1="3.5" x2="-0.0" y2="3.0"/><line x1="2.0" y1="3.5" x2="2.6" y2="1.5"/><line x1="3.4" y1="-6.0" x2="-3.4" y2="6.0"/><line x1="2.0" y1="-3.5" x2="2.6" y2="-1.5"/><line x1="2.0" y1="-3.5" x2="-0.0" y2="-3.0"/><line x1="-2.0" y1="3.5" x2="-2.6" y2="1.5"/><line x1="-2.0" y1="3.5" x2="0.0" y2="3.0"/></g></g></g></g>
+    <g transform="translate(322.5, -18)"><g style="animation: fall 7.04s linear -2.39s infinite;"><g style="animation: sway 4.36s ease-in-out -2.39s infinite alternate;" opacity="0.38" stroke="#ffffff" stroke-width="1.14" stroke-linecap="round"><g style="animation: spin 11.97s linear infinite;"><line x1="-5.7" y1="-0.0" x2="5.7" y2="0.0"/><line x1="-3.3" y1="-0.0" x2="-2.2" y2="-1.3"/><line x1="-3.3" y1="-0.0" x2="-2.2" y2="1.3"/><line x1="3.3" y1="0.0" x2="2.2" y2="1.3"/><line x1="3.3" y1="0.0" x2="2.2" y2="-1.3"/><line x1="-2.9" y1="-4.9" x2="2.9" y2="4.9"/><line x1="-1.7" y1="-2.9" x2="0.0" y2="-2.5"/><line x1="-1.7" y1="-2.9" x2="-2.2" y2="-1.2"/><line x1="1.7" y1="2.9" x2="-0.0" y2="2.5"/><line x1="1.7" y1="2.9" x2="2.2" y2="1.2"/><line x1="2.8" y1="-4.9" x2="-2.8" y2="4.9"/><line x1="1.7" y1="-2.9" x2="2.2" y2="-1.2"/><line x1="1.7" y1="-2.9" x2="-0.0" y2="-2.5"/><line x1="-1.7" y1="2.9" x2="-2.2" y2="1.2"/><line x1="-1.7" y1="2.9" x2="0.0" y2="2.5"/></g></g></g></g>
+    <g transform="translate(347.3, -18)"><g style="animation: fall 8.52s linear -3.91s infinite;"><g style="animation: sway 5.28s ease-in-out -3.91s infinite alternate;" opacity="0.46" stroke="#ffffff" stroke-width="1.56" stroke-linecap="round"><g style="animation: spin 14.48s linear infinite;"><line x1="-7.8" y1="-0.0" x2="7.8" y2="0.0"/><line x1="-4.5" y1="-0.0" x2="-3.0" y2="-1.7"/><line x1="-4.5" y1="-0.0" x2="-3.0" y2="1.7"/><line x1="4.5" y1="0.0" x2="3.0" y2="1.7"/><line x1="4.5" y1="0.0" x2="3.0" y2="-1.7"/><line x1="-3.9" y1="-6.8" x2="3.9" y2="6.8"/><line x1="-2.3" y1="-3.9" x2="0.0" y2="-3.4"/><line x1="-2.3" y1="-3.9" x2="-3.0" y2="-1.7"/><line x1="2.3" y1="3.9" x2="-0.0" y2="3.4"/><line x1="2.3" y1="3.9" x2="3.0" y2="1.7"/><line x1="3.9" y1="-6.8" x2="-3.9" y2="6.8"/><line x1="2.3" y1="-3.9" x2="3.0" y2="-1.7"/><line x1="2.3" y1="-3.9" x2="-0.0" y2="-3.4"/><line x1="-2.3" y1="3.9" x2="-3.0" y2="1.7"/><line x1="-2.3" y1="3.9" x2="0.0" y2="3.4"/></g></g></g></g>
+    <g transform="translate(328.9, -18)"><g style="animation: fall 8.3s linear -5.72s infinite;"><g style="animation: sway 5.15s ease-in-out -5.72s infinite alternate;" opacity="0.46" stroke="#ffffff" stroke-width="1.08" stroke-linecap="round"><g style="animation: spin 14.11s linear infinite;"><line x1="-5.4" y1="-0.0" x2="5.4" y2="0.0"/><line x1="-3.1" y1="-0.0" x2="-2.0" y2="-1.2"/><line x1="-3.1" y1="-0.0" x2="-2.0" y2="1.2"/><line x1="3.1" y1="0.0" x2="2.0" y2="1.2"/><line x1="3.1" y1="0.0" x2="2.0" y2="-1.2"/><line x1="-2.7" y1="-4.7" x2="2.7" y2="4.7"/><line x1="-1.6" y1="-2.7" x2="0.0" y2="-2.4"/><line x1="-1.6" y1="-2.7" x2="-2.1" y2="-1.2"/><line x1="1.6" y1="2.7" x2="-0.0" y2="2.4"/><line x1="1.6" y1="2.7" x2="2.1" y2="1.2"/><line x1="2.7" y1="-4.7" x2="-2.7" y2="4.7"/><line x1="1.6" y1="-2.7" x2="2.1" y2="-1.2"/><line x1="1.6" y1="-2.7" x2="-0.0" y2="-2.4"/><line x1="-1.6" y1="2.7" x2="-2.1" y2="1.2"/><line x1="-1.6" y1="2.7" x2="0.0" y2="2.4"/></g></g></g></g>
+    <g transform="translate(725.2, -18)"><g style="animation: fall 7.58s linear -1.84s infinite;"><g style="animation: sway 4.7s ease-in-out -1.84s infinite alternate;" opacity="0.39" stroke="#ffffff" stroke-width="1.50" stroke-linecap="round"><g style="animation: spin 12.89s linear infinite;"><line x1="-7.5" y1="-0.0" x2="7.5" y2="0.0"/><line x1="-4.3" y1="-0.0" x2="-2.8" y2="-1.7"/><line x1="-4.3" y1="-0.0" x2="-2.8" y2="1.7"/><line x1="4.3" y1="0.0" x2="2.8" y2="1.7"/><line x1="4.3" y1="0.0" x2="2.8" y2="-1.7"/><line x1="-3.8" y1="-6.5" x2="3.8" y2="6.5"/><line x1="-2.2" y1="-3.8" x2="0.0" y2="-3.3"/><line x1="-2.2" y1="-3.8" x2="-2.9" y2="-1.6"/><line x1="2.2" y1="3.8" x2="-0.0" y2="3.3"/><line x1="2.2" y1="3.8" x2="2.9" y2="1.6"/><line x1="3.7" y1="-6.5" x2="-3.7" y2="6.5"/><line x1="2.2" y1="-3.8" x2="2.9" y2="-1.6"/><line x1="2.2" y1="-3.8" x2="-0.0" y2="-3.3"/><line x1="-2.2" y1="3.8" x2="-2.9" y2="1.6"/><line x1="-2.2" y1="3.8" x2="0.0" y2="3.3"/></g></g></g></g>
+    <g transform="translate(257.1, -18)"><g style="animation: fall 7.28s linear -3.13s infinite;"><g style="animation: sway 4.51s ease-in-out -3.13s infinite alternate;" opacity="0.46" stroke="#ffffff" stroke-width="1.00" stroke-linecap="round"><g style="animation: spin 12.38s linear infinite;"><line x1="-4.7" y1="-0.0" x2="4.7" y2="0.0"/><line x1="-2.7" y1="-0.0" x2="-1.8" y2="-1.0"/><line x1="-2.7" y1="-0.0" x2="-1.8" y2="1.0"/><line x1="2.7" y1="0.0" x2="1.8" y2="1.0"/><line x1="2.7" y1="0.0" x2="1.8" y2="-1.0"/><line x1="-2.4" y1="-4.1" x2="2.4" y2="4.1"/><line x1="-1.4" y1="-2.4" x2="0.0" y2="-2.1"/><line x1="-1.4" y1="-2.4" x2="-1.8" y2="-1.0"/><line x1="1.4" y1="2.4" x2="-0.0" y2="2.1"/><line x1="1.4" y1="2.4" x2="1.8" y2="1.0"/><line x1="2.3" y1="-4.1" x2="-2.3" y2="4.1"/><line x1="1.4" y1="-2.4" x2="1.8" y2="-1.0"/><line x1="1.4" y1="-2.4" x2="-0.0" y2="-2.1"/><line x1="-1.4" y1="2.4" x2="-1.8" y2="1.0"/><line x1="-1.4" y1="2.4" x2="0.0" y2="2.1"/></g></g></g></g>
+    <g transform="translate(740.4, -18)"><g style="animation: fall 8.47s linear -1.29s infinite;"><g style="animation: sway 5.25s ease-in-out -1.29s infinite alternate;" opacity="0.31" stroke="#ffffff" stroke-width="1.62" stroke-linecap="round"><g style="animation: spin 14.40s linear infinite;"><line x1="-8.1" y1="-0.0" x2="8.1" y2="0.0"/><line x1="-4.7" y1="-0.0" x2="-3.1" y2="-1.8"/><line x1="-4.7" y1="-0.0" x2="-3.1" y2="1.8"/><line x1="4.7" y1="0.0" x2="3.1" y2="1.8"/><line x1="4.7" y1="0.0" x2="3.1" y2="-1.8"/><line x1="-4.1" y1="-7.0" x2="4.1" y2="7.0"/><line x1="-2.3" y1="-4.1" x2="0.0" y2="-3.6"/><line x1="-2.3" y1="-4.1" x2="-3.1" y2="-1.8"/><line x1="2.3" y1="4.1" x2="-0.0" y2="3.6"/><line x1="2.3" y1="4.1" x2="3.1" y2="1.8"/><line x1="4.0" y1="-7.0" x2="-4.0" y2="7.0"/><line x1="2.3" y1="-4.1" x2="3.1" y2="-1.8"/><line x1="2.3" y1="-4.1" x2="-0.0" y2="-3.6"/><line x1="-2.3" y1="4.1" x2="-3.1" y2="1.8"/><line x1="-2.3" y1="4.1" x2="0.0" y2="3.6"/></g></g></g></g>
+    <g transform="translate(528.3, -10)"><g style="animation: fall 6.06s linear -1.31s infinite;"><circle cx="0" cy="0" r="3.2" fill="#ffffff" opacity="0.32" style="animation: sway 3.94s ease-in-out -1.31s infinite alternate;"/></g></g>
+    <g transform="translate(873.9, -10)"><g style="animation: fall 7.88s linear -5.52s infinite;"><circle cx="0" cy="0" r="1.7" fill="#ffffff" opacity="0.83" style="animation: sway 5.12s ease-in-out -5.52s infinite alternate;"/></g></g>
+    <g transform="translate(547.8, -10)"><g style="animation: fall 8.02s linear -2.15s infinite;"><circle cx="0" cy="0" r="2.6" fill="#ffffff" opacity="0.31" style="animation: sway 5.21s ease-in-out -2.15s infinite alternate;"/></g></g>
+    <g transform="translate(202.1, -10)"><g style="animation: fall 7.79s linear -6.48s infinite;"><circle cx="0" cy="0" r="1.7" fill="#ffffff" opacity="0.44" style="animation: sway 5.06s ease-in-out -6.48s infinite alternate;"/></g></g>
+    <g transform="translate(689.5, -10)"><g style="animation: fall 6.74s linear -5.59s infinite;"><circle cx="0" cy="0" r="1.5" fill="#ffffff" opacity="0.32" style="animation: sway 4.38s ease-in-out -5.59s infinite alternate;"/></g></g>
+    <g transform="translate(189.1, -10)"><g style="animation: fall 4.61s linear -2.66s infinite;"><circle cx="0" cy="0" r="2.7" fill="#ffffff" opacity="0.3" style="animation: sway 3.0s ease-in-out -2.66s infinite alternate;"/></g></g>
+    <g transform="translate(458.1, -10)"><g style="animation: fall 5.11s linear -4.28s infinite;"><circle cx="0" cy="0" r="3.5" fill="#ffffff" opacity="0.35" style="animation: sway 3.32s ease-in-out -4.28s infinite alternate;"/></g></g>
+    <g transform="translate(158.9, -10)"><g style="animation: fall 7.28s linear -0.07s infinite;"><circle cx="0" cy="0" r="2.3" fill="#ffffff" opacity="0.78" style="animation: sway 4.73s ease-in-out -0.07s infinite alternate;"/></g></g>
+    <g transform="translate(734.4, -10)"><g style="animation: fall 4.89s linear -3.56s infinite;"><circle cx="0" cy="0" r="2.1" fill="#ffffff" opacity="0.41" style="animation: sway 3.18s ease-in-out -3.56s infinite alternate;"/></g></g>
+    <g transform="translate(40.0, -10)"><g style="animation: fall 7.93s linear -5.82s infinite;"><circle cx="0" cy="0" r="2.2" fill="#ffffff" opacity="0.88" style="animation: sway 5.15s ease-in-out -5.82s infinite alternate;"/></g></g>
+    <g transform="translate(472.3, -10)"><g style="animation: fall 6.76s linear -6.74s infinite;"><circle cx="0" cy="0" r="3.2" fill="#ffffff" opacity="0.31" style="animation: sway 4.39s ease-in-out -6.74s infinite alternate;"/></g></g>
+    <g transform="translate(920.3, -10)"><g style="animation: fall 7.13s linear -0.45s infinite;"><circle cx="0" cy="0" r="2.5" fill="#ffffff" opacity="0.88" style="animation: sway 4.63s ease-in-out -0.45s infinite alternate;"/></g></g>
+    <g transform="translate(307.2, -10)"><g style="animation: fall 6.63s linear -2.87s infinite;"><circle cx="0" cy="0" r="2.1" fill="#ffffff" opacity="0.49" style="animation: sway 4.31s ease-in-out -2.87s infinite alternate;"/></g></g>
+    <g transform="translate(789.4, -10)"><g style="animation: fall 8.19s linear -7.73s infinite;"><circle cx="0" cy="0" r="3.2" fill="#ffffff" opacity="0.32" style="animation: sway 5.32s ease-in-out -7.73s infinite alternate;"/></g></g>
+    <g transform="translate(398.9, -10)"><g style="animation: fall 8.48s linear -3.59s infinite;"><circle cx="0" cy="0" r="3.3" fill="#ffffff" opacity="0.39" style="animation: sway 5.51s ease-in-out -3.59s infinite alternate;"/></g></g>
+    <g transform="translate(711.8, -10)"><g style="animation: fall 7.85s linear -5.71s infinite;"><circle cx="0" cy="0" r="3.0" fill="#ffffff" opacity="0.46" style="animation: sway 5.1s ease-in-out -5.71s infinite alternate;"/></g></g>
+    <g transform="translate(696.8, -10)"><g style="animation: fall 7.15s linear -4.05s infinite;"><circle cx="0" cy="0" r="2.5" fill="#ffffff" opacity="0.47" style="animation: sway 4.65s ease-in-out -4.05s infinite alternate;"/></g></g>
+    <g transform="translate(933.1, -10)"><g style="animation: fall 7.75s linear -2.65s infinite;"><circle cx="0" cy="0" r="3.0" fill="#ffffff" opacity="0.57" style="animation: sway 5.04s ease-in-out -2.65s infinite alternate;"/></g></g>
+    <g transform="translate(725.1, -10)"><g style="animation: fall 6.51s linear -0.24s infinite;"><circle cx="0" cy="0" r="2.8" fill="#ffffff" opacity="0.4" style="animation: sway 4.23s ease-in-out -0.24s infinite alternate;"/></g></g>
+    <g transform="translate(327.5, -10)"><g style="animation: fall 8.08s linear -2.02s infinite;"><circle cx="0" cy="0" r="2.2" fill="#ffffff" opacity="0.41" style="animation: sway 5.25s ease-in-out -2.02s infinite alternate;"/></g></g>
+    <g transform="translate(527.6, -10)"><g style="animation: fall 6.19s linear -1.34s infinite;"><circle cx="0" cy="0" r="2.3" fill="#ffffff" opacity="0.29" style="animation: sway 4.02s ease-in-out -1.34s infinite alternate;"/></g></g>
+    <g transform="translate(948.3, -10)"><g style="animation: fall 6.92s linear -3.29s infinite;"><circle cx="0" cy="0" r="2.6" fill="#ffffff" opacity="0.7" style="animation: sway 4.5s ease-in-out -3.29s infinite alternate;"/></g></g>
+    <g transform="translate(742.3, -10)"><g style="animation: fall 8.12s linear -4.92s infinite;"><circle cx="0" cy="0" r="2.0" fill="#ffffff" opacity="0.33" style="animation: sway 5.28s ease-in-out -4.92s infinite alternate;"/></g></g>
+    <g transform="translate(746.4, -10)"><g style="animation: fall 6.47s linear -4.75s infinite;"><circle cx="0" cy="0" r="2.7" fill="#ffffff" opacity="0.4" style="animation: sway 4.21s ease-in-out -4.75s infinite alternate;"/></g></g>
+    <g transform="translate(792.5, -10)"><g style="animation: fall 6.23s linear -4.85s infinite;"><circle cx="0" cy="0" r="3.1" fill="#ffffff" opacity="0.46" style="animation: sway 4.05s ease-in-out -4.85s infinite alternate;"/></g></g>
+    <g transform="translate(546.4, -10)"><g style="animation: fall 5.71s linear -3.04s infinite;"><circle cx="0" cy="0" r="2.1" fill="#ffffff" opacity="0.46" style="animation: sway 3.71s ease-in-out -3.04s infinite alternate;"/></g></g>
+    <g transform="translate(817.6, -10)"><g style="animation: fall 6.65s linear -4.68s infinite;"><circle cx="0" cy="0" r="3.2" fill="#ffffff" opacity="0.71" style="animation: sway 4.32s ease-in-out -4.68s infinite alternate;"/></g></g>
+    <g transform="translate(472.1, -10)"><g style="animation: fall 7.89s linear -0.71s infinite;"><circle cx="0" cy="0" r="1.6" fill="#ffffff" opacity="0.36" style="animation: sway 5.13s ease-in-out -0.71s infinite alternate;"/></g></g>
+    <g transform="translate(867.5, -10)"><g style="animation: fall 8.13s linear -0.99s infinite;"><circle cx="0" cy="0" r="2.0" fill="#ffffff" opacity="0.55" style="animation: sway 5.28s ease-in-out -0.99s infinite alternate;"/></g></g>
+    <g transform="translate(649.7, -10)"><g style="animation: fall 8.71s linear -0.68s infinite;"><circle cx="0" cy="0" r="1.4" fill="#ffffff" opacity="0.45" style="animation: sway 5.66s ease-in-out -0.68s infinite alternate;"/></g></g>
+    <g transform="translate(530.5, -10)"><g style="animation: fall 7.74s linear -6.46s infinite;"><circle cx="0" cy="0" r="2.2" fill="#ffffff" opacity="0.4" style="animation: sway 5.03s ease-in-out -6.46s infinite alternate;"/></g></g>
+    <g transform="translate(240.6, -10)"><g style="animation: fall 5.56s linear -3.33s infinite;"><circle cx="0" cy="0" r="2.4" fill="#ffffff" opacity="0.37" style="animation: sway 3.61s ease-in-out -3.33s infinite alternate;"/></g></g>
+    <g transform="translate(54.6, -10)"><g style="animation: fall 6.4s linear -4.81s infinite;"><circle cx="0" cy="0" r="2.0" fill="#ffffff" opacity="0.54" style="animation: sway 4.16s ease-in-out -4.81s infinite alternate;"/></g></g>
+    <g transform="translate(443.1, -10)"><g style="animation: fall 5.62s linear -4.83s infinite;"><circle cx="0" cy="0" r="3.3" fill="#ffffff" opacity="0.35" style="animation: sway 3.65s ease-in-out -4.83s infinite alternate;"/></g></g>
+    <g transform="translate(663.1, -10)"><g style="animation: fall 6.76s linear -1.59s infinite;"><circle cx="0" cy="0" r="1.8" fill="#ffffff" opacity="0.4" style="animation: sway 4.39s ease-in-out -1.59s infinite alternate;"/></g></g>
+    <g transform="translate(634.3, -10)"><g style="animation: fall 7.05s linear -3.34s infinite;"><circle cx="0" cy="0" r="1.6" fill="#ffffff" opacity="0.43" style="animation: sway 4.58s ease-in-out -3.34s infinite alternate;"/></g></g>
+    <g transform="translate(744.7, -10)"><g style="animation: fall 6.6s linear -4.71s infinite;"><circle cx="0" cy="0" r="2.8" fill="#ffffff" opacity="0.34" style="animation: sway 4.29s ease-in-out -4.71s infinite alternate;"/></g></g>
+    <g transform="translate(907.5, -10)"><g style="animation: fall 7.15s linear -3.39s infinite;"><circle cx="0" cy="0" r="2.1" fill="#ffffff" opacity="0.66" style="animation: sway 4.65s ease-in-out -3.39s infinite alternate;"/></g></g>
+    <g transform="translate(273.4, -10)"><g style="animation: fall 5.93s linear -1.26s infinite;"><circle cx="0" cy="0" r="3.5" fill="#ffffff" opacity="0.34" style="animation: sway 3.85s ease-in-out -1.26s infinite alternate;"/></g></g>
+    <g transform="translate(130.2, -10)"><g style="animation: fall 6.34s linear -5.74s infinite;"><circle cx="0" cy="0" r="2.5" fill="#ffffff" opacity="0.78" style="animation: sway 4.12s ease-in-out -5.74s infinite alternate;"/></g></g>
+    <g transform="translate(815.4, -10)"><g style="animation: fall 8.11s linear -2.85s infinite;"><circle cx="0" cy="0" r="2.1" fill="#ffffff" opacity="0.67" style="animation: sway 5.27s ease-in-out -2.85s infinite alternate;"/></g></g>
+    <g transform="translate(868.7, -10)"><g style="animation: fall 5.51s linear -4.89s infinite;"><circle cx="0" cy="0" r="3.4" fill="#ffffff" opacity="0.46" style="animation: sway 3.58s ease-in-out -4.89s infinite alternate;"/></g></g>
+  </g>
+</svg>

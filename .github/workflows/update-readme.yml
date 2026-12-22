@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate dynamic Aurora Frost SVG slices
+      - name: Generate dynamic Aurora Frost SVG
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
@@ -30,7 +30,7 @@ jobs:
           SNOW_MODE: auto
         run: python scripts/generate_card.py
 
-      - name: Commit updated SVGs if changed
+      - name: Commit updated SVG if changed
         run: |
           if [ -n "$(git status --porcelain assets/)" ]; then
             git config user.name "github-actions[bot]"

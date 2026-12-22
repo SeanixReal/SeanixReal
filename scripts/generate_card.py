@@ -17,7 +17,6 @@ import json
 import math
 import os
 import random
-import re
 import urllib.request
 from pathlib import Path
 
@@ -537,71 +536,6 @@ def render_card_svg(contribs: int, repos: int, spark_points, weeks_days, snow_en
 '''
 
 
-def fetch_komarev_views(username: str, fallback: int = 896) -> int:
-    """Read real view count from Komarev without incrementing it (pixel tracker counts real visits)."""
-    # Try parsing the existing badge file first as a safe fallback
-    existing = OUT_DIR / "btn-views-dark.svg"
-    if existing.exists():
-        m_old = re.search(r">([0-9,]+)\s+views<", existing.read_text(encoding="utf-8"))
-        if m_old:
-            fallback = int(m_old.group(1).replace(",", ""))
-    try:
-        url = f"https://komarev.com/ghpvc/?username={username.lower()}&style=flat"
-        req = urllib.request.Request(url, headers={"User-Agent": "SeanixReal-Profile-README-Bot"})
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            svg = resp.read().decode("utf-8", errors="ignore")
-        nums = re.findall(r">(\d+)<", svg)
-        if nums:
-            return int(nums[-1])
-    except Exception as e:
-        print(f"Komarev fetch failed ({e}); keeping fallback count {fallback}.")
-    return fallback
-
-
-def render_views_pill(count: int, dark: bool) -> str:
-    txt_label = f"{count:,} views"
-    w = max(92, int(len(txt_label) * 6.8 + 42))
-    if dark:
-        bg1, bg2 = "#1c1b29", "#151a28"
-        rim_a, rim_b = "#f9a8d4", "#93c5fd"
-        txt = "#cbd5e1"
-        ico = "#b4a0f2"
-        stroke_op = "0.42"
-        sheen = "rgba(255,255,255,0.06)"
-    else:
-        bg1, bg2 = "#faf7ff", "#f1f5f9"
-        rim_a, rim_b = "#f5d0fe", "#bae6fd"
-        txt = "#475569"
-        ico = "#7c3aed"
-        stroke_op = "0.85"
-        sheen = "rgba(255,255,255,0.75)"
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 26" width="{w}" height="26" role="img" aria-label="{txt_label}">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{bg1}"/>
-      <stop offset="100%" stop-color="{bg2}"/>
-    </linearGradient>
-    <linearGradient id="bGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{rim_a}" stop-opacity="{stroke_op}"/>
-      <stop offset="100%" stop-color="{rim_b}" stop-opacity="{stroke_op}"/>
-    </linearGradient>
-    <linearGradient id="topSheen" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{sheen}"/>
-      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-    </linearGradient>
-  </defs>
-  <rect x="0.7" y="0.7" width="{w - 1.4:.1f}" height="24.6" rx="12.3" fill="url(#bg)" stroke="url(#bGrad)" stroke-width="1"/>
-  <rect x="2" y="1.4" width="{w - 4}" height="10" rx="8" fill="url(#topSheen)"/>
-  <g transform="translate(11.5, 13)" fill="none" stroke="{ico}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M0 0 C2.1 -3.6, 5.1 -4.6, 6.5 -4.6 C7.9 -4.6, 10.9 -3.6, 13 0 C10.9 3.6, 7.9 4.6, 6.5 4.6 C5.1 4.6, 2.1 3.6, 0 0 Z"/>
-    <circle cx="6.5" cy="0" r="1.9" fill="{ico}" stroke="none"/>
-  </g>
-  <text x="30.5" y="16.9" font-size="11.2" font-weight="600" fill="{txt}" font-family="Inter, Segoe UI, -apple-system, Helvetica, Arial, sans-serif">{txt_label}</text>
-</svg>
-'''
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--demo", action="store_true", help="Use sample stats (no API token needed)")
@@ -615,11 +549,9 @@ def main():
         repos = 34
         spark = [26, 38, 30, 28, 35, 52, 46, 38, 44, 58, 49, 64]
         weeks_days = make_demo_weeks()
-        views = 896
     else:
         contribs, repos, spark, weeks_days = fetch_github_stats(USERNAME, token)
-        views = fetch_komarev_views(USERNAME, fallback=896)
-        print(f"Fetched live stats for {USERNAME}: {contribs:,} contributions, {repos} public repos ({len(weeks_days)} weeks), {views:,} views")
+        print(f"Fetched live stats for {USERNAME}: {contribs:,} contributions, {repos} public repos ({len(weeks_days)} weeks)")
 
     snow_on = should_snow()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -627,10 +559,6 @@ def main():
     card_path = OUT_DIR / CARD_FILENAME
     card_path.write_text(render_card_svg(contribs, repos, spark, weeks_days, snow_on), encoding="utf-8")
     print(f"Wrote {card_path} ({card_path.stat().st_size // 1024} KB, snow={'ON' if snow_on else 'OFF'})")
-
-    (OUT_DIR / "btn-views-dark.svg").write_text(render_views_pill(views, dark=True), encoding="utf-8")
-    (OUT_DIR / "btn-views-light.svg").write_text(render_views_pill(views, dark=False), encoding="utf-8")
-    print(f"Wrote matching views pills ({views:,} views)")
 
 
 if __name__ == "__main__":

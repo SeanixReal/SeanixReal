@@ -14,8 +14,6 @@
   </p>
 
   <p align="center">
-    <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-views-dark.svg" /><img src="./assets/btn-views-light.svg" alt="Profile views" height="26" /></picture>
-    <!-- Invisible Komarev tracker keeps counting every real visit (synced daily into the pill above) -->
-    <img src="https://komarev.com/ghpvc/?username=seanixreal&style=pixel" alt="" width="1" height="1" />
+    <img src="https://komarev.com/ghpvc/?username=seanixreal&label=profile%20views&color=b4a0f2&style=flat" alt="Profile views" height="20" />
   </p>
 </div>
